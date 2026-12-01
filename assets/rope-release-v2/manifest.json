@@ -1,5 +1,5 @@
 {
-  "mapping": "outward-bidirectional",
+  "mapping": "outward-exit-return",
   "frames": [
     {
       "path": "./assets/rope-release-v2/1.png",
@@ -217,5 +217,7 @@
     0,
     920,
     720
-  ]
+  ],
+  "turnFrame": 17,
+  "lastFrameRequiresBothHandsExit": true
 }
