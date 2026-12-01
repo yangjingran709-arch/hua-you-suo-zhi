@@ -3,7 +3,7 @@ import {ropeScrubHands as ropeHands} from './rope-scrub-core.mjs?v=rope-exit-202
 const $=s=>document.querySelector(s),motion=new RopeExitMotion(),video=$('#ropeVideo');let theme='original',running=false,busy=false,stream=null,detector=null,token=0,raf=0,lastVideo=-1,ready=false,modelPromise;
 function status(s){$('#ropeStatus').textContent=s;}
 let urls=[],manifest,renderToken=0;const decoded=new Map();
-function imageAt(frame){if(decoded.has(frame))return decoded.get(frame);const im=new Image();im.src=urls[frame];const promise=im.decode().then(()=>{const surface=document.createElement('canvas');surface.width=920;surface.height=720;surface.getContext('2d').drawImage(im,-180,0);return surface;}).catch(e=>{decoded.delete(frame);throw e;});decoded.set(frame,promise);return promise;}
+function imageAt(frame){if(decoded.has(frame))return decoded.get(frame);const im=new Image();im.src=urls[frame];const promise=im.decode().then(()=>{const surface=document.createElement('canvas');surface.width=920;surface.height=720;const ctx=surface.getContext('2d');ctx.drawImage(im,-180,0);/* Replace only the blank right-edge compression seam with adjacent original red. */ctx.drawImage(im,1096,0,1,720,918,0,2,720);return surface;}).catch(e=>{decoded.delete(frame);throw e;});decoded.set(frame,promise);return promise;}
 const artwork=$('#ropeArtwork'),paintContext=artwork.getContext('2d');let currentImage=null,currentFrame=0;
 function paint(){
  if(!currentImage||!manifest)return;const box=artwork.getBoundingClientRect();if(!box.width||!box.height)return;
