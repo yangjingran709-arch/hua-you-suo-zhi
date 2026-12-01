@@ -1,5 +1,4 @@
 {
-  "turnFrame": 15,
   "frames": [
     {
       "path": "./assets/flag-wave/1.png",
@@ -175,5 +174,6 @@
       "sha256": "c37a630b76b60bfeecd0c0c6330f37499a9086f7986df5f054f8755135ee498f",
       "background": "#aa2714"
     }
-  ]
+  ],
+  "mapping": "horizontal-bidirectional"
 }
