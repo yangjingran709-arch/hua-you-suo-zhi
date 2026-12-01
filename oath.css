@@ -9,3 +9,6 @@
 #oathScrub{width:100%;accent-color:var(--red)}#oathVideo{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none}
 #oathExperience:fullscreen .oath-stage{min-height:0;height:100%}
 @media(max-width:720px){#oathExperience .oath-stage{min-height:0;aspect-ratio:16/9}#oathExperience:fullscreen .oath-stage{height:auto;min-height:200px;aspect-ratio:auto}}
+
+/* Same contain/center geometry as the PNG: only the three marked white lines are hidden. */
+#oathArtwork{-webkit-mask-image:url('./assets/poster-reveal/line-mask.svg');mask-image:url('./assets/poster-reveal/line-mask.svg');-webkit-mask-size:contain;mask-size:contain;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;mask-mode:alpha}

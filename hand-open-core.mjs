@@ -11,10 +11,12 @@ export function fingerOpenness(lm,aspect=4/3){
   for(const [m,p,d,t]of [[5,6,7,8],[9,10,11,12],[13,14,15,16],[17,18,19,20]]){
     const pip=angle(lm[m],lm[p],lm[d],aspect),dip=angle(lm[p],lm[d],lm[t],aspect);
     if(pip===null||dip===null)return null;
-    values.push(clamp((pip-65)/95)*(.75+.25*clamp((dip-65)/95)));
+    // Adapted from the supplied HTML handOpenness(): PIP/DIP extension weights.
+    values.push(clamp((pip-95)/70)*.88+clamp((dip-125)/45)*.12);
   }
   // Only 2D joint angles drive progress. Discard inferred z: it varies with camera distance even for a stationary fist.
-  return values.reduce((a,b)=>a+b,0)/4;
+  const normalized=clamp((values.reduce((a,b)=>a+b,0)/4-.10)/.80);
+  return normalized<.06?0:normalized;
 }
 export function singleHandSignal(pose,hands,lock=null,aspect=4/3){
   const distance=(a,b)=>Math.hypot((a.x-b.x)*aspect,a.y-b.y);

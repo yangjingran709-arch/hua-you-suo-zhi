@@ -1,0 +1,74 @@
+{
+  "frames": [
+    "./assets/poster-reveal/1.png",
+    "./assets/poster-reveal/2.png",
+    "./assets/poster-reveal/3.png",
+    "./assets/poster-reveal/4.png",
+    "./assets/poster-reveal/5.png",
+    "./assets/poster-reveal/6.png",
+    "./assets/poster-reveal/7.png",
+    "./assets/poster-reveal/8.png",
+    "./assets/poster-reveal/9.png",
+    "./assets/poster-reveal/10.png",
+    "./assets/poster-reveal/11.png"
+  ],
+  "turnFrame": 6,
+  "sourceFiles": [
+    {
+      "frame": 1,
+      "originalFilename": "1.png",
+      "sha256": "a9cd3feaf8ef6901d7f6ce5cfde52a127723a7ef6915afc9f23f111bad28ce52"
+    },
+    {
+      "frame": 2,
+      "originalFilename": "2.png",
+      "sha256": "38991014fea754e83efe5c0134f6bf1050f2fe30b2ddaccbfae111ca993845f5"
+    },
+    {
+      "frame": 3,
+      "originalFilename": "3.png",
+      "sha256": "d33d116d34781f92790dcbc2efa9f7fbe8f8b6113156f1127dbc18b4d026520f"
+    },
+    {
+      "frame": 4,
+      "originalFilename": "4.png",
+      "sha256": "a7be03f8c3fcc6b99d02d1e24c1ab1c3643bbf2d61804e323baa0e5de17b9600"
+    },
+    {
+      "frame": 5,
+      "originalFilename": "5.png",
+      "sha256": "7946e20fb161b6ab98fd3764679734ac37895bc297e52c3f1470f8ce8f1e8fd7"
+    },
+    {
+      "frame": 6,
+      "originalFilename": "6.png",
+      "sha256": "e0f519b0630108badfca19249d8c2e8dd759d2f962c49e4c13c4e9f469e66646"
+    },
+    {
+      "frame": 7,
+      "originalFilename": "8.png",
+      "sha256": "7946e20fb161b6ab98fd3764679734ac37895bc297e52c3f1470f8ce8f1e8fd7"
+    },
+    {
+      "frame": 8,
+      "originalFilename": "9.png",
+      "sha256": "a7be03f8c3fcc6b99d02d1e24c1ab1c3643bbf2d61804e323baa0e5de17b9600"
+    },
+    {
+      "frame": 9,
+      "originalFilename": "10.png",
+      "sha256": "d33d116d34781f92790dcbc2efa9f7fbe8f8b6113156f1127dbc18b4d026520f"
+    },
+    {
+      "frame": 10,
+      "originalFilename": "11.png",
+      "sha256": "38991014fea754e83efe5c0134f6bf1050f2fe30b2ddaccbfae111ca993845f5"
+    },
+    {
+      "frame": 11,
+      "originalFilename": "12.png",
+      "sha256": "a9cd3feaf8ef6901d7f6ce5cfde52a127723a7ef6915afc9f23f111bad28ce52"
+    }
+  ],
+  "note": "采用用户提供的 poster-gesture-complete.zip 中 2048×1152 原始 PNG。第 6 与第 7 张完全重复，合并后按原序编号 1—11。PNG 字节未修改；显示层仅隐藏用户框选的三条白线。"
+}

@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>画有所指｜海报文字浮现</title>
+<style>
+:root{color-scheme:light;--red:#97191e;--paper:#f5eee3;--line:#d5c6b5;--ink:#30221e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(1180px,95%);margin:24px auto 40px}
+h1{margin:0 0 16px;font-size:clamp(24px,5vw,38px);font-family:"Songti SC",SimSun,serif}
+figure{margin:0;aspect-ratio:16/9;background:var(--red);color:white;display:grid;place-items:center}
+figure img{width:100%;height:100%;min-height:0;object-fit:contain}
+figure p{padding:16px;text-align:center}
+[hidden]{display:none!important}
+.controls{padding:16px 0}
+.controls p{margin:8px 0}
+button{font:inherit;background:var(--red);color:white;border:1px solid var(--red);padding:8px 12px;cursor:pointer}
+button:disabled{opacity:.55;cursor:default}
+input[type=range]{width:100%;accent-color:var(--red)}
+#posterStatus{color:var(--red)}
+#posterCamera{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<main id="posterGesture">
+  <h1>张手显字，握拳隐字</h1>
+  <figure>
+    <img id="posterArtwork" alt="红白历史海报的原始逐帧画面" hidden>
+    <p id="posterEmpty">正在载入海报原始帧…</p>
+  </figure>
+  <div class="controls">
+    <p>先握拳，再慢慢张开手指。手掌完全张开后，慢慢收拢成拳。</p>
+    <button id="posterStart" disabled>开始手势体验</button>
+    <p id="posterStatus" role="status">正在检查逐帧素材…</p>
+    <label for="posterScrub">手动查看 · <span id="posterFrame">第 1 / 12 帧</span></label>
+    <input id="posterScrub" type="range" min="1" max="12" step="1" value="1" disabled>
+    <p><label>选择原始帧 PNG <input id="posterFiles" type="file" accept="image/png,.png" multiple></label></p>
+    <p id="posterAssets"></p>
+  </div>
+  <video id="posterCamera" autoplay playsinline muted aria-hidden="true"></video>
+</main>
+<script type="module">
+// Integration settings: keep the uploaded PNG filenames and array order.
+const FRAME_DIRECTORY = './assets/poster-reveal/';
+const LOCAL_HANDS = './assets/vendor/mediapipe-hands/';
+const CDN_HANDS = 'https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/';
+const FIRST = 1, PEAK = 7, LAST = 12;
+const ids = Array.from({length: LAST}, (_, i) => i + 1);
+const clamp = value => Math.max(0, Math.min(1, value));
+
+/* gesture-core:start */
+const fingers = [[5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16], [17, 18, 19, 20]];
+const degrees = (a, b, c) => {
+  const u = a.map((coordinate, axis) => coordinate - b[axis]);
+  const v = c.map((coordinate, axis) => coordinate - b[axis]);
+  const magnitude = Math.hypot(...u) * Math.hypot(...v);
+  if (magnitude < 1e-8) return NaN;
+  const cosine = u.reduce((sum, coordinate, axis) => sum + coordinate * v[axis], 0) / magnitude;
+  return Math.acos(Math.max(-1, Math.min(1, cosine))) * 180 / Math.PI;
+};
+
+function handOpenness(world, image, aspect = 4 / 3) {
+  const points = world?.length === 21
+    ? world.map(p => [p.x, p.y, p.z])
+    : image?.map(p => [p.x * aspect, p.y, (p.z ?? 0) * aspect]);
+  if (points?.length !== 21 || points.some(p => !p.every(Number.isFinite))) return null;
+  const extensions = fingers.map(([mcp, pip, dip, tip]) => {
+    const middleJoint = clamp((degrees(points[mcp], points[pip], points[dip]) - 95) / 70);
+    const endJoint = clamp((degrees(points[pip], points[dip], points[tip]) - 125) / 45);
+    return middleJoint * .88 + endJoint * .12;
+  });
+  if (!extensions.every(Number.isFinite)) return null;
+  const mean = extensions.reduce((sum, value) => sum + value, 0) / extensions.length;
+  return clamp((mean - .10) / .80);
+}
+
+class PosterMotion {
+  constructor() {
+    this.reset();
+  }
+  reset() {
+    this.phase = 'wait';
+    this.frame = FIRST;
+    this.openness = 0;
+  }
+  update(raw, elapsed = 33) {
+    if (this.phase === 'wait') {
+      if (raw <= .10) this.phase = 'opening';
+      return this.frame;
+    }
+    if (this.phase === 'done') {
+      if (raw <= .10) return this.frame;
+      this.phase = 'opening';
+      this.frame = FIRST;
+      this.openness = 0;
+    }
+
+    // Smooth landmark jitter without advancing when tracking is lost.
+    this.openness += (raw - this.openness) * (1 - Math.exp(-Math.min(elapsed, 90) / 65));
+    if (this.phase === 'opening' && raw >= .96) {
+      this.phase = 'open';
+      this.openness = 1;
+      this.frame = PEAK;
+      return this.frame;
+    }
+    if (this.phase === 'open') {
+      if (this.openness >= .90) return this.frame;
+      this.phase = 'closing';
+    }
+    if (this.phase === 'closing' && this.openness <= .045) {
+      this.phase = 'done';
+      this.frame = LAST;
+      return this.frame;
+    }
+
+    const position = this.phase === 'closing'
+      ? PEAK + (LAST - PEAK) * (1 - this.openness)
+      : FIRST + (PEAK - FIRST) * this.openness;
+    const min = this.phase === 'closing' ? PEAK : FIRST;
+    const max = this.phase === 'closing' ? LAST - 1 : PEAK - 1;
+    while (this.frame < max && position >= this.frame + .62) this.frame++;
+    while (this.frame > min && position <= this.frame - .62) this.frame--;
+    return this.frame;
+  }
+}
+/* gesture-core:end */
+
+const byId = id => document.getElementById(id);
+const artwork = byId('posterArtwork'), empty = byId('posterEmpty');
+const start = byId('posterStart'), scrub = byId('posterScrub'), camera = byId('posterCamera');
+const motion = new PosterMotion();
+const frames = new Map();
+let activeCamera = null;
+let modelDirectory = LOCAL_HANDS;
+let shownFrame = 1;
+
+function say(message) {
+  const status = byId('posterStatus');
+  if (status.textContent !== message) status.textContent = message;
+}
+
+function render(number) {
+  shownFrame = number;
+  const source = frames.get(number);
+  if (source) {
+    if (artwork.src !== source.src) artwork.src = source.src;
+    artwork.hidden = false;
+    empty.hidden = true;
+  } else {
+    artwork.hidden = true;
+    empty.hidden = false;
+    empty.textContent = '缺少第 ' + number + ' 帧，请选择对应 PNG。';
+  }
+  scrub.value = number;
+  byId('posterFrame').textContent = '第 ' + number + ' / 12 帧';
+}
+
+function refreshAssets() {
+  const missing = ids.filter(id => !frames.has(id));
+  const ready = missing.length === 0;
+  start.disabled = !ready && !activeCamera;
+  scrub.disabled = frames.size === 0;
+  byId('posterAssets').textContent = missing.length
+    ? '缺少原始帧 ' + missing.join('、') + '。'
+    : '12 张原始帧已加载。';
+  render(frames.has(shownFrame) || ready ? shownFrame : frames.has(7) ? 7 : (frames.keys().next().value ?? FIRST));
+  say(ready ? '素材已就绪。点「开始手势体验」开启摄像头。' : '可先预览已有帧。加载其余原图后即可开启手势体验。');
+}
+
+async function decode(source) {
+  const image = new Image();
+  image.src = source;
+  await image.decode();
+  if (image.naturalWidth !== 2048 || image.naturalHeight !== 1152) {
+    throw new Error('Expected 2048 × 1152');
+  }
+  return image;
+}
+
+const staticFrames = Promise.all(ids.map(async id => {
+  try {
+    const image = await decode(FRAME_DIRECTORY + id + '.png');
+    if (!frames.has(id)) frames.set(id, image);
+  } catch {}
+})).then(refreshAssets);
+
+byId('posterFiles').addEventListener('change', async event => {
+  const files = [...event.target.files];
+  if (activeCamera) stopCamera();
+  await staticFrames;
+  const rejected = [];
+  for (const file of files) {
+    const name = /^(?:0?([1-9])|(1[0-2]))\.png$/i.exec(file.name);
+    if (!name) {
+      rejected.push(file.name);
+      continue;
+    }
+    const id = Number(name[1] ?? name[2]);
+    const url = URL.createObjectURL(file);
+    try {
+      const image = await decode(url);
+      const previous = frames.get(id)?.src;
+      if (previous?.startsWith('blob:')) URL.revokeObjectURL(previous);
+      frames.set(id, image);
+    } catch {
+      URL.revokeObjectURL(url);
+      rejected.push(file.name);
+    }
+  }
+  refreshAssets();
+  if (rejected.length) say('以下文件未载入，请检查 PNG 编号与 2048 × 1152 尺寸。' + rejected.join('、'));
+  event.target.value = '';
+});
+
+function appendHands(directory) {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = directory + 'hands.js';
+    const finish = error => {
+      clearTimeout(timer);
+      script.onload = script.onerror = null;
+      if (error) {
+        script.remove();
+        reject(error);
+      } else {
+        modelDirectory = directory;
+        resolve();
+      }
+    };
+    const timer = setTimeout(() => finish(new Error('Hands loading timeout')), 10000);
+    script.onload = () => finish(window.Hands ? undefined : new Error('Hands unavailable'));
+    script.onerror = () => finish(new Error('Hands script unavailable'));
+    document.head.append(script);
+  });
+}
+
+let modelLoading;
+function loadHands() {
+  if (modelLoading) return modelLoading;
+  if (window.Hands) {
+    const existing = [...document.scripts].find(script => /\/hands\.js(?:[?#].*)?$/.test(script.src));
+    if (existing) modelDirectory = new URL('.', existing.src).href;
+    return Promise.resolve();
+  }
+  modelLoading = appendHands(LOCAL_HANDS).catch(() => appendHands(CDN_HANDS)).catch(error => {
+    modelLoading = null;
+    throw error;
+  });
+  return modelLoading;
+}
+
+const messages = {
+  wait: '先在镜头前握拳，准备开始。',
+  opening: '慢慢张开手指，画面跟随手势浮现。',
+  open: '第 7 帧已完整显示。慢慢收拢手指成拳。',
+  closing: '继续收拢手指，画面随之隐去。',
+  done: '已回到第 12 帧。再次张开手指可以重来。'
+};
+
+function stopCamera(message = '摄像头已关闭，保留当前帧。') {
+  const session = activeCamera;
+  activeCamera = null;
+  if (session) {
+    cancelAnimationFrame(session.raf);
+    session.stream?.getTracks().forEach(track => track.stop());
+    Promise.resolve(session.pending).catch(() => {}).then(() => session.detector?.close()).catch(() => {});
+  }
+  camera.srcObject = null;
+  start.textContent = '开始手势体验';
+  say(message);
+}
+
+async function cameraLoop(session) {
+  if (session !== activeCamera) return;
+  try {
+    if (camera.readyState >= 2 && camera.currentTime !== session.lastTime) {
+      session.lastTime = camera.currentTime;
+      session.pending = session.detector.send({image: camera});
+      await session.pending;
+    }
+    if (session === activeCamera) session.raf = requestAnimationFrame(() => cameraLoop(session));
+  } catch {
+    if (session === activeCamera) stopCamera('识别模型加载或运行失败。请检查 MediaPipe 的 JavaScript、WASM 和模型资源路径。');
+  }
+}
+
+start.addEventListener('click', async () => {
+  if (activeCamera) {
+    stopCamera();
+    return;
+  }
+  if (!navigator.mediaDevices?.getUserMedia) {
+    say('摄像头需要 HTTPS 或 localhost，请在浏览器新标签页打开体验。');
+    return;
+  }
+  const session = {lastTime: -1, raf: 0, lastSignal: 0};
+  activeCamera = session;
+  start.textContent = '关闭摄像头';
+  say('正在准备手势识别…');
+  try {
+    await loadHands();
+    if (session !== activeCamera) return;
+    const stream = await navigator.mediaDevices.getUserMedia({audio:false, video:{facingMode:'user', width:{ideal:640}, height:{ideal:480}}});
+    if (session !== activeCamera) {
+      stream.getTracks().forEach(track => track.stop());
+      return;
+    }
+    session.stream = stream;
+    camera.srcObject = stream;
+    await camera.play();
+    if (session !== activeCamera) return;
+    session.detector = new window.Hands({locateFile: file => modelDirectory + file});
+    session.detector.setOptions({maxNumHands:1, modelComplexity:0, minDetectionConfidence:.65, minTrackingConfidence:.65});
+    session.detector.onResults(result => {
+      if (session !== activeCamera) return;
+      const world = result.multiHandWorldLandmarks?.[0];
+      const image = result.multiHandLandmarks?.[0];
+      const openness = handOpenness(world, image, camera.videoWidth / camera.videoHeight || 4 / 3);
+      if (openness === null) {
+        say('请把整只手放回画面，当前帧已保留。');
+        return;
+      }
+      const now = performance.now();
+      const frame = motion.update(openness, session.lastSignal ? now - session.lastSignal : 33);
+      session.lastSignal = now;
+      if (frame !== shownFrame) render(frame);
+      say(messages[motion.phase]);
+    });
+    motion.reset();
+    render(FIRST);
+    say(messages.wait);
+    cameraLoop(session);
+  } catch (error) {
+    if (session !== activeCamera) return;
+    const message = error.name === 'NotAllowedError' ? '未取得摄像头权限，请允许后重试。'
+      : error.name === 'NotFoundError' ? '未找到摄像头。可以使用滑杆查看。'
+      : '启动失败，请检查摄像头和 MediaPipe 资源。';
+    stopCamera(message);
+  }
+});
+
+scrub.addEventListener('input', () => {
+  if (activeCamera) stopCamera('手动查看已开启，摄像头已关闭。');
+  render(Number(scrub.value));
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && activeCamera) stopCamera();
+});
+window.addEventListener('pagehide', () => {
+  if (activeCamera) stopCamera();
+});
+</script>
+</body>
+</html>

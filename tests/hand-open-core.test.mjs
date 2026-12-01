@@ -15,8 +15,8 @@ function landmarks(amount){
 const hands=(amount,label='Left')=>({multiHandLandmarks:[landmarks(amount)],multiHandedness:[{label,score:.99}]});
 test('finger joint extension gives continuous monotonic openness, not binary play/pause',()=>{
  let previous=-1;const values=[];
- for(let i=0;i<=20;i++){const v=fingerOpenness(landmarks(i/20));assert.ok(v>=previous-1e-8);previous=v;values.push(v);}
- assert.equal(values[0],0);assert.equal(values.at(-1),1);assert.ok(new Set(values.map(v=>v.toFixed(3))).size>=10);
+ for(let i=0;i<=100;i++){const v=fingerOpenness(landmarks(i/100));assert.ok(v>=previous-1e-8);previous=v;values.push(v);}
+ assert.equal(values[0],0);assert.equal(values.at(-1),1);assert.ok(new Set(values.map(v=>v.toFixed(3))).size>=25);
 });
 test('openness is invariant under scale, translation and in-plane hand rotation',()=>{
  const lm=landmarks(.65),value=fingerOpenness(lm);
