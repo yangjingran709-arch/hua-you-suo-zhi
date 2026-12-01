@@ -1,7 +1,7 @@
-#forwardExperience .forward-stage{background:var(--paper);display:grid;place-items:center;min-height:0;aspect-ratio:3/4;max-height:85vh}
-#forwardArtwork{display:block;width:100%;height:100%;object-fit:contain;min-height:0;max-height:85vh}
+#forwardExperience .forward-stage{background:#7b0715;display:grid;place-items:center;position:relative;min-width:0;min-height:clamp(480px,75vh,960px);width:100%;height:auto;aspect-ratio:auto;max-height:none}
+#forwardArtwork{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center center;min-height:0;max-height:none}
 #forwardArtwork[hidden]{display:none}
-#forwardExperience .forward-empty{padding:32px;color:var(--red);line-height:1.8;text-align:center}
+#forwardExperience .forward-empty{padding:32px;color:var(--paper);line-height:1.8;text-align:center}
 #forwardExperience .forward-controls h3{font-size:28px;line-height:1.4}
 #forwardExperience .forward-controls p{font-size:12px;line-height:1.9}
 #forwardExperience .forward-controls .button{width:100%;justify-content:center;margin-top:10px;white-space:normal}
@@ -12,6 +12,6 @@
 #forwardScrub{width:100%;accent-color:var(--red)}
 .forward-frame-label{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin:14px 0 8px}
 #forwardVideo{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none}
-#forwardExperience:fullscreen .forward-stage{aspect-ratio:auto;max-height:none}
-#forwardExperience:fullscreen #forwardArtwork{max-height:calc(100dvh - 80px)}
-@media(max-width:720px){#forwardExperience .forward-stage{aspect-ratio:3/4;max-height:none}#forwardArtwork{max-height:none}#forwardExperience:fullscreen .forward-stage{min-height:260px}}
+#forwardExperience:fullscreen .forward-stage{height:100%;min-height:0;aspect-ratio:auto;max-height:none}
+#forwardExperience:fullscreen #forwardArtwork{max-height:none}
+@media(max-width:720px){#forwardExperience .forward-stage{height:auto;min-height:0;aspect-ratio:3/4;max-height:none}#forwardArtwork{max-height:none}#forwardExperience:fullscreen .forward-stage{height:auto;min-height:260px;aspect-ratio:auto}}
