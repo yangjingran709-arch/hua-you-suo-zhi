@@ -1,5 +1,5 @@
 'use strict';
-const groups={both:{name:'双手左右挥舞',description:'从双手的开合与摆动，发现画面中的力量。',action:'左右摆动双手，回应画面的变化。',ids:[4,12,13,14,15]},forward:{name:'向前挥动',description:'沿着人物的动作方向，理解前进的动势。',action:'将手向前挥动，回应画面中的前进动作。',ids:[8,9,10,11]},flag:{name:'单手左右挥舞',description:'追随旗帜的方向，观察图像中的号召。',action:'单手左右挥舞，呼应画报中的举旗动作。',ids:[1,2,3]},oath:{name:'抬手宣誓',description:'从抬手的姿态，走近画报的文字与情绪。',action:'抬起手臂，观察图像与文字的呼应。',ids:[5,6,7]}};
+const groups={both:{name:'双手左右挥舞',description:'从双手的开合与摆动，发现画面中的力量。',action:'左右摆动双手，回应画面的变化。',ids:[4,12,13,14,15]},forward:{name:'向前挥动',description:'沿着人物的动作方向，理解前进的动势。',action:'将手向前挥动，回应画面中的前进动作。',ids:[8,9,10,11]},flag:{name:'单手左右挥舞',description:'追随旗帜的方向，观察图像中的号召。',action:'单手左右挥舞，呼应画报中的举旗动作。',ids:[1,2,3]},oath:{name:'单手张合',description:'从手掌的张合，走近画报的文字与情绪。',action:'张开与握紧单手，观察图像与文字的呼应。',ids:[5,6,7]}};
 let records=[],filter='all',query='',current=null,currentPage=0,lastFocus=null;
 const $=s=>document.querySelector(s),escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function illustration(type){return `<img class="ppt-gesture" src="./assets/gesture-${type}.svg" alt="${groups[type].name}，PPT原图动作示意">`;}

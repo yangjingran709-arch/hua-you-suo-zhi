@@ -1,8 +1,8 @@
 import {ForwardMotion} from './forward-core.mjs?v=pacific-20261201';
-import {oathSignal,OathApproach} from './oath-core.mjs?v=oath-auto-20261201';
+import {singleHandSignal,HandOpening} from './hand-open-core.mjs?v=hand-open-20261201';
 const $=s=>document.querySelector(s),section=$('#oathExperience'),artwork=$('#oathArtwork'),video=$('#oathVideo'),start=$('#oathStart'),scrub=$('#oathScrub');
 let motion,manifest,urls=[],assetsPromise,pose,hands,stream,running=false,busy=false,generation=0,raf=0,videoTime=-1;
-const approach=new OathApproach();
+const approach=new HandOpening();
 let reacquire=true,lastSignal=0,lastResult=0,renderGeneration=0,processing=false;
 const decoded=new Map();
 const say=text=>{if($('#oathStatus').textContent!==text)$('#oathStatus').textContent=text;};
@@ -21,7 +21,7 @@ function render(frame=motion?.frame??0,position=motion?.position??0){
     if(token!==renderGeneration)return;
     artwork.src=image.src;artwork.hidden=false;$('#oathEmpty').hidden=true;
     $('#oathFrame').textContent=`第 ${frame+1} / ${manifest.frames.length} 帧`;
-    $('#oathPhase').textContent=motion.phase==='forward'?'收拳靠耳 · 1—7 帧':`离耳回位 · 7—${manifest.frames.length} 帧`;
+    $('#oathPhase').textContent=motion.phase==='forward'?'握拳 → 张开 · 1—7 帧':`张开 → 握拳 · 7—${manifest.frames.length} 帧`;
     scrub.value=position;
   }).catch(()=>say('本帧未能载入，请重新打开体验。'));
 }
@@ -29,7 +29,7 @@ function resetTracking(){approach.reset();reacquire=true;lastSignal=0;lastResult
 function stop(message='摄像头已关闭，当前画面保留。'){
   generation++;running=false;busy=false;cancelAnimationFrame(raf);
   stream?.getTracks().forEach(track=>track.stop());stream=null;video.srcObject=null;
-  start.disabled=!urls.length;start.textContent='开始抬手宣誓';say(message);
+  start.disabled=!urls.length;start.textContent='开始单手张合';say(message);
 }
 function loadAssets(){
   if(assetsPromise)return assetsPromise;
@@ -42,7 +42,7 @@ function loadAssets(){
     }));
     manifest=m;urls=blobs.map(blob=>URL.createObjectURL(blob));motion=new ForwardMotion({frameCount:urls.length,turnFrame:7});
     await imageAt(0);render();scrub.max=urls.length-1;scrub.disabled=false;start.disabled=busy;
-    $('#oathStrokeHelp').textContent=`右拳从镜头前收向右耳：第 1—7 帧；离开右耳并伸出或放下：第 7—${urls.length} 帧。手停画面停，松拳或追踪丢失时保持当前帧。再次识别后，请回到暂停位置继续。`;
+    $('#oathStrokeHelp').textContent=`从握拳到张开手：第 1—7 帧；从张开手到握拳：第 7—${urls.length} 帧。手停画面停，追踪丢失时保持当前帧。再次识别后，请回到暂停位置继续。`;
   })().catch(error=>{assetsPromise=null;start.disabled=true;say('逐帧素材未能载入，请收起后重新打开重试。');throw error;});return assetsPromise;
 }
 const scripts=new Map();
@@ -58,19 +58,19 @@ function loadScript(name,path){
   });scripts.set(name,promise);return promise;
 }
 function receive(poseResult,handResult,now){
-  const signal=oathSignal(poseResult.poseLandmarks,handResult,video.videoWidth/video.videoHeight||4/3);
+  const signal=singleHandSignal(poseResult.poseLandmarks,handResult,approach.side,video.videoWidth/video.videoHeight||4/3);
   if(signal.reason){
-    if(!approach.front)approach.samples=[];
-    if(now-lastSignal>450){reacquire=true;say(signal.reason==='body'?'请让头部与双肩清晰入镜，画面保持。':signal.reason==='fist'?'请握紧右拳，画面保持。':'请将右拳清晰伸入镜头，左手不控制动画。');}return;
+    if(approach.baseline===null){approach.samples=[];approach.pendingSide=null;}
+    if(now-lastSignal>450){reacquire=true;say(signal.reason==='same-hand'?'请让同一只手重新入镜，画面保持当前帧。':'请将一只手清晰放入镜头，画面保持当前帧。');}return;
   }
   const lost=now-lastSignal>450;lastSignal=now;
   const measured=approach.update(signal);
-  if(!measured.ready){say('请将右拳伸向摄像头，保持头部入镜；无需点击校准。');return;}
+  if(!measured.ready){say('请先用一只手握拳，识别后慢慢张开；左右手均可。');return;}
   const progress=measured.progress;
   if(lost)reacquire=true;
-  if(reacquire){const target=motion.depth??0;if(Math.abs(progress-target)>.15){say(target<.15?'请将右拳伸向镜头，回到起点。':'请将右拳回到暂停时的位置，画面会继续跟随。');return;}reacquire=false;lastResult=now;}
+  if(reacquire){const target=motion.depth??0;if(Math.abs(progress-target)>.15){say(target<.15?'请先握拳回到起点。':'请将手恢复到暂停时的开合程度，继续控制画面。');return;}reacquire=false;lastResult=now;}
   const state=motion.update(progress,lastResult?now-lastResult:50);lastResult=now;render(state.frame,state.position);
-  say(state.phase==='done'?'已完成一轮。将右拳再次收向右耳可重新开始。':state.phase==='forward'?'右拳从镜头前收向右耳，图像随动作推进到第 7 帧。':'右拳离开右耳，伸出或放下，画面随动作进入回程。');
+  say(state.phase==='done'?'已完成一轮。再次张开手可重新开始。':state.phase==='forward'?'慢慢张开手，画面随张开程度推进到第 7 帧。':'慢慢握拳，画面随闭合程度进入回程。');
 }
 async function detect(token){
   if(!running||token!==generation)return;
@@ -102,12 +102,12 @@ start.addEventListener('click',async()=>{
     const requested=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'user',width:{ideal:640},height:{ideal:480},frameRate:{ideal:20,max:24}}});
     if(token!==generation||section.hidden||document.hidden){requested.getTracks().forEach(t=>t.stop());return;}
     stream=requested;video.srcObject=stream;await video.play();if(token!==generation||document.hidden){requested.getTracks().forEach(t=>t.stop());return;}
-    resetTracking();running=true;videoTime=-1;lastSignal=performance.now();start.textContent='结束抬手宣誓';
-    say('请将右拳伸向摄像头并让头部入镜，然后将拳头收向右耳。');detect(token);
+    resetTracking();running=true;videoTime=-1;lastSignal=performance.now();start.textContent='结束单手张合';
+    say('请先用一只手握拳，识别后逐渐张开手掌。');detect(token);
   }catch(e){if(token===generation)stop(e.name==='NotAllowedError'?'摄像头未获允许，可使用逐帧滑杆。':e.name==='NotFoundError'?'未找到摄像头，可使用逐帧滑杆。':'准备失败，请重试；也可使用逐帧滑杆。');}
   finally{if(token===generation){busy=false;start.disabled=!urls.length;}}
 });
-$('#oathReset').addEventListener('click',()=>{resetTracking();say(running?'已重置，请将右拳伸向镜头，自动识别起点。':'已回到第一帧。');});
+$('#oathReset').addEventListener('click',()=>{resetTracking();say(running?'已重置，请先握拳，再开始张合手掌。':'已回到第一帧。');});
 scrub.addEventListener('input',()=>{if(running||busy)stop('手动逐帧体验中。');const value=Number(scrub.value);motion.frame=Math.round(value);motion.position=value;motion.depth=null;motion.phase=value<=motion.turn?'forward':'return';render(motion.frame,value);});
 $('#oathClose').addEventListener('click',()=>{stop();section.hidden=true;document.querySelector('[data-group="oath"]').focus();});
 $('#oathArchive').addEventListener('click',()=>{$('[data-filter="oath"]').click();$('#archive').scrollIntoView({behavior:'smooth'});});
