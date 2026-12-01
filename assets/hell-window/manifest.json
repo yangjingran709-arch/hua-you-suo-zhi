@@ -1,0 +1,95 @@
+{
+  "turnFrame": 8,
+  "frames": [
+    {
+      "path": "./assets/hell-window/1.png",
+      "source": "地狱1/1.png",
+      "sha256": "a8e7e11e15ab607bc2f3624abe30607ae25752be94049432a247e80aa4a15ad5",
+      "background": "#961717"
+    },
+    {
+      "path": "./assets/hell-window/2.png",
+      "source": "地狱1/2.png",
+      "sha256": "c1a41e015a375bce569828099fb79ff130d87702cfc3a87414d1e3e690996266",
+      "background": "#961717"
+    },
+    {
+      "path": "./assets/hell-window/3.png",
+      "source": "地狱1/3.png",
+      "sha256": "fd237679772343bb53a8d25bf4048daacd8f4e69009768fd6cbb72029a81cdd4",
+      "background": "#961717"
+    },
+    {
+      "path": "./assets/hell-window/4.png",
+      "source": "地狱1/4.png",
+      "sha256": "dc274e481ebe8ee5d7ba28204115ed957ef133752f979ea979d893eeddd9e60c",
+      "background": "#961810"
+    },
+    {
+      "path": "./assets/hell-window/5.png",
+      "source": "地狱1/5.png",
+      "sha256": "8757df450070293a0ec8d68be479487221aaf219693f693c7db2f45f78860819",
+      "background": "#961717"
+    },
+    {
+      "path": "./assets/hell-window/6.png",
+      "source": "地狱1/6.png",
+      "sha256": "ec6d6701bfdfdb936b4a3b8a90261e8599e4ac65e8462c57076d3545db2b9d81",
+      "background": "#961717"
+    },
+    {
+      "path": "./assets/hell-window/7.png",
+      "source": "地狱1/7.png",
+      "sha256": "45a3cd8775c7202ebc1e9dcc007b4eb0ffb424daac674272c407a72682088b3c",
+      "background": "#961717"
+    },
+    {
+      "path": "./assets/hell-window/8.png",
+      "source": "地狱1/8.png",
+      "sha256": "929d0a840e7a0f22f8233e5b97f3a3cc1da4633eed4fe5cf7706b10474bdbb28",
+      "background": "#961717"
+    },
+    {
+      "path": "./assets/hell-window/9.png",
+      "source": "地狱1/9.png",
+      "sha256": "45a3cd8775c7202ebc1e9dcc007b4eb0ffb424daac674272c407a72682088b3c",
+      "background": "#961717"
+    },
+    {
+      "path": "./assets/hell-window/10.png",
+      "source": "地狱1/10.png",
+      "sha256": "ec6d6701bfdfdb936b4a3b8a90261e8599e4ac65e8462c57076d3545db2b9d81",
+      "background": "#961717"
+    },
+    {
+      "path": "./assets/hell-window/11.png",
+      "source": "地狱1/11.png",
+      "sha256": "8757df450070293a0ec8d68be479487221aaf219693f693c7db2f45f78860819",
+      "background": "#961717"
+    },
+    {
+      "path": "./assets/hell-window/12.png",
+      "source": "地狱1/12.png",
+      "sha256": "dc274e481ebe8ee5d7ba28204115ed957ef133752f979ea979d893eeddd9e60c",
+      "background": "#961810"
+    },
+    {
+      "path": "./assets/hell-window/13.png",
+      "source": "地狱1/13.png",
+      "sha256": "fd237679772343bb53a8d25bf4048daacd8f4e69009768fd6cbb72029a81cdd4",
+      "background": "#961717"
+    },
+    {
+      "path": "./assets/hell-window/14.png",
+      "source": "地狱1/14.png",
+      "sha256": "c1a41e015a375bce569828099fb79ff130d87702cfc3a87414d1e3e690996266",
+      "background": "#961717"
+    },
+    {
+      "path": "./assets/hell-window/15.png",
+      "source": "地狱1/15.png",
+      "sha256": "a8e7e11e15ab607bc2f3624abe30607ae25752be94049432a247e80aa4a15ad5",
+      "background": "#961717"
+    }
+  ]
+}
