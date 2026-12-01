@@ -12,3 +12,7 @@
 
 /* Same contain/center geometry as the PNG: only the three marked white lines are hidden. */
 #oathArtwork{-webkit-mask-image:url('./assets/poster-reveal/line-mask.svg');mask-image:url('./assets/poster-reveal/line-mask.svg');-webkit-mask-size:contain;mask-size:contain;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;mask-mode:alpha}
+.oath-themes{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}.oath-themes button{padding:12px 20px;border:1px solid var(--red);background:transparent;color:var(--red);font:inherit;cursor:pointer}.oath-themes button[aria-pressed=true]{background:var(--red);color:var(--paper)}
+#oathExperience[data-theme=wochi] .oath-stage{background:#a01816}
+#oathExperience[data-theme=wochi] #oathArtwork{-webkit-mask-image:none;mask-image:none}
+@media(max-width:720px){#oathExperience[data-theme=wochi] .oath-stage{aspect-ratio:4/3}}

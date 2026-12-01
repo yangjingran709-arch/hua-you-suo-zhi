@@ -1,0 +1,60 @@
+{
+  "turnFrame": 6,
+  "frames": [
+    {
+      "path": "./assets/wochi/1.png",
+      "source": "1796137545096/1.png",
+      "sha256": "0d18c07972a12bb54b87e0ab4793ab2e4b5e07e6669536366e7b64327fdaddeb"
+    },
+    {
+      "path": "./assets/wochi/2.png",
+      "source": "1796137545096/2.png",
+      "sha256": "fa2dfba0f104c2033d0d9b95b78202f798e8d733ef986e93d893923973c31aeb"
+    },
+    {
+      "path": "./assets/wochi/3.png",
+      "source": "1796137545096/3.png",
+      "sha256": "6ea6ce7e5e6df3081eedded6af8a936d2ed120d339cf1cae830bb9455b6ed31a"
+    },
+    {
+      "path": "./assets/wochi/4.png",
+      "source": "1796137545096/4.png",
+      "sha256": "de680f3d613a059515c624279eceb8287379d257dfd4bc90be4fcd45b478d2dc"
+    },
+    {
+      "path": "./assets/wochi/5.png",
+      "source": "1796137545096/5.png",
+      "sha256": "e993c6eaec0ca4879f5d105f320d6f3aac2f47702d1133fb7fb828d5155db4f1"
+    },
+    {
+      "path": "./assets/wochi/6.png",
+      "source": "1796137545096/6.png",
+      "sha256": "6b1e52796adcea84ee2ae9360fe58578ca8148e6e0814a8679ca86ae0874d958"
+    },
+    {
+      "path": "./assets/wochi/7.png",
+      "source": "1796137545096/7.png",
+      "sha256": "e993c6eaec0ca4879f5d105f320d6f3aac2f47702d1133fb7fb828d5155db4f1"
+    },
+    {
+      "path": "./assets/wochi/8.png",
+      "source": "1796137545096/8.png",
+      "sha256": "de680f3d613a059515c624279eceb8287379d257dfd4bc90be4fcd45b478d2dc"
+    },
+    {
+      "path": "./assets/wochi/9.png",
+      "source": "1796137545096/9.png",
+      "sha256": "6ea6ce7e5e6df3081eedded6af8a936d2ed120d339cf1cae830bb9455b6ed31a"
+    },
+    {
+      "path": "./assets/wochi/10.png",
+      "source": "1796137545096/10.png",
+      "sha256": "fa2dfba0f104c2033d0d9b95b78202f798e8d733ef986e93d893923973c31aeb"
+    },
+    {
+      "path": "./assets/wochi/11.png",
+      "source": "1796137545096/11.png",
+      "sha256": "0d18c07972a12bb54b87e0ab4793ab2e4b5e07e6669536366e7b64327fdaddeb"
+    }
+  ]
+}
