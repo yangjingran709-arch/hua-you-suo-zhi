@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {oathSignal,oathRange,oathProgress} from '../oath-core.mjs';
+import {oathSignal,oathRange,oathProgress,OathApproach} from '../oath-core.mjs';
 import {ForwardMotion} from '../forward-core.mjs';
 function fixture(raised=false,left=false){
  const pose=Array.from({length:33},()=>({x:.5,y:.5,visibility:1}));
@@ -17,8 +17,8 @@ test('right-fist raise reduces shoulder-normalized distance to anatomical right 
 test('left-hand-only signal cannot control right-wrist-matched animation',()=>{
  const f=fixture(true,true);assert.equal(oathSignal(f.pose,f.hands).reason,'right');
 });
-test('low-confidence head/right wrist pauses tracking instead of guessing',()=>{
- for(const i of [8,11,12,16]){const f=fixture();f.pose[i].visibility=.1;assert.equal(oathSignal(f.pose,f.hands).reason,'body');}
+test('low-confidence head or shoulders pause tracking instead of guessing',()=>{
+ for(const i of [8,11,12]){const f=fixture();f.pose[i].visibility=.1;assert.equal(oathSignal(f.pose,f.hands).reason,'body');}
 });
 test('open right hand is rejected even at the right ear',()=>{
  const f=fixture(true);for(const tip of [8,12,16,20])f.hands.multiHandLandmarks[0][tip].y=f.hands.multiHandLandmarks[0][tip-2].y-.2;
@@ -39,4 +39,34 @@ test('11 supplied frames map outward 1–7 then return 7–11 without autoplay',
  for(let i=100;i>=0;i--)back.add(m.update(i/100,50).frame);
  for(let i=0;i<20;i++)m.update(0,50);assert.equal(m.frame,10);
  assert.deepEqual([...out],[0,1,2,3,4,5,6]);assert.deepEqual([...back],[6,7,8,9,10]);
+});
+
+test('automatic front-fist recognition requires no below-shoulder calibration',()=>{
+ const tracker=new OathApproach(),front={reason:null,palmScale:1,distance:1.3,verticalGap:0};
+ assert.equal(tracker.update(front).ready,false);tracker.update(front);assert.equal(tracker.update(front).progress,0);
+ assert.equal(tracker.update({reason:null,palmScale:.55,distance:.3,verticalGap:.1}).progress,1);
+ assert.equal(tracker.update(front).progress,0);
+});
+test('near-camera fist overlapping the head can initialize from its larger apparent size',()=>{
+ const t=new OathApproach(),front={reason:null,palmScale:1.1,distance:.5,verticalGap:0};
+ t.update(front);t.update(front);assert.equal(t.update(front).ready,true);assert.equal(t.update(front).progress,0);
+ assert.equal(t.update({reason:null,palmScale:.6,distance:.3,verticalGap:0}).progress,1);
+});
+test('starting with normal-sized fist at ear asks for front extension',()=>{
+ const t=new OathApproach();for(let i=0;i<10;i++)assert.equal(t.update({reason:null,palmScale:.45,distance:.3,verticalGap:0}).ready,false);
+});
+test('neither moving sideways to ear without retraction nor shrinking far from ear reaches endpoint',()=>{
+ const t=new OathApproach(),front={reason:null,palmScale:1,distance:1.3,verticalGap:0};t.update(front);t.update(front);t.update(front);
+ assert.ok(t.update({...front,distance:.2}).progress<.95);
+ assert.ok(t.update({...front,palmScale:.4,distance:1.3,verticalGap:1}).progress<.95);
+});
+test('right wrist occlusion falls back only to high-confidence anatomical right Hands label',()=>{
+ const f=fixture(true);f.pose[16].visibility=.1;assert.equal(oathSignal(f.pose,f.hands).reason,null);
+ f.hands.multiHandedness[0].label='Right';assert.equal(oathSignal(f.pose,f.hands).reason,'right');
+});
+
+test('lowering away from ear still completes original return gesture without setup calibration',()=>{
+ const t=new OathApproach(),front={reason:null,palmScale:1,distance:1.3,verticalGap:0};t.update(front);t.update(front);t.update(front);
+ assert.equal(t.update({reason:null,palmScale:.6,distance:.3,verticalGap:0}).progress,1);
+ assert.equal(t.update({reason:null,palmScale:.6,distance:1.5,verticalGap:1.5}).progress,0);
 });
