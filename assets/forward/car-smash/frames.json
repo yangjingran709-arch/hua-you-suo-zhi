@@ -1,0 +1,99 @@
+{
+  "frames": [
+    "./assets/forward/car-smash/1.png",
+    "./assets/forward/car-smash/2.png",
+    "./assets/forward/car-smash/3.png",
+    "./assets/forward/car-smash/4.png",
+    "./assets/forward/car-smash/5.png",
+    "./assets/forward/car-smash/6.png",
+    "./assets/forward/car-smash/7.png",
+    "./assets/forward/car-smash/8.png"
+  ],
+  "sources": [
+    {
+      "path": "./assets/forward/car-smash/1.png",
+      "source": "打飞/1.png",
+      "sha256": "1483f1cc8b62587de48c43d70c66fd307eec23cbbe4ce883ecbe4a92c5d894de"
+    },
+    {
+      "path": "./assets/forward/car-smash/2.png",
+      "source": "打飞/2.png",
+      "sha256": "d8265e7b8c015812e34d544a20bd6d5d3bc14e1931518c9f8d2a2045062ed3cd"
+    },
+    {
+      "path": "./assets/forward/car-smash/3.png",
+      "source": "打飞/3.png",
+      "sha256": "40d152b64a48ed0f68685235370ddac3401cee6cd82e2c602a120981afe9839b"
+    },
+    {
+      "path": "./assets/forward/car-smash/4.png",
+      "source": "打飞/4.png",
+      "sha256": "9865a547bcf921b02bc17415d26f1ca7a4ba4dfe39e1c59e504ae7292334ef76"
+    },
+    {
+      "path": "./assets/forward/car-smash/5.png",
+      "source": "打飞/5.png",
+      "sha256": "15ea887168459eab6da9522b2c42e9a8eb474e03a0e8abd923408c72d6de77a2"
+    },
+    {
+      "path": "./assets/forward/car-smash/6.png",
+      "source": "打飞/6.png",
+      "sha256": "a5b8f12c2ecdede137ae7b5ed3b05b4c7f1464feddacee3755f9b14d80f76131"
+    },
+    {
+      "path": "./assets/forward/car-smash/7.png",
+      "source": "打飞/7.png",
+      "sha256": "6c8c556969aac7b52fdd1c95bbb8f91394b23c312e65912a9391bf092b0c75e1"
+    },
+    {
+      "path": "./assets/forward/car-smash/8.png",
+      "source": "打飞/8.png",
+      "sha256": "df179d800f8fcf55da399a710ad61c26648611c29e5f94bedda92a8f4d8aab97"
+    },
+    {
+      "path": "./assets/forward/car-smash/9.png",
+      "source": "打飞/9.png",
+      "sha256": "6c8c556969aac7b52fdd1c95bbb8f91394b23c312e65912a9391bf092b0c75e1"
+    },
+    {
+      "path": "./assets/forward/car-smash/10.png",
+      "source": "打飞/10.png",
+      "sha256": "a5b8f12c2ecdede137ae7b5ed3b05b4c7f1464feddacee3755f9b14d80f76131"
+    },
+    {
+      "path": "./assets/forward/car-smash/11.png",
+      "source": "打飞/11.png",
+      "sha256": "15ea887168459eab6da9522b2c42e9a8eb474e03a0e8abd923408c72d6de77a2"
+    },
+    {
+      "path": "./assets/forward/car-smash/12.png",
+      "source": "打飞/12.png",
+      "sha256": "9865a547bcf921b02bc17415d26f1ca7a4ba4dfe39e1c59e504ae7292334ef76"
+    },
+    {
+      "path": "./assets/forward/car-smash/13.png",
+      "source": "打飞/13.png",
+      "sha256": "40d152b64a48ed0f68685235370ddac3401cee6cd82e2c602a120981afe9839b"
+    },
+    {
+      "path": "./assets/forward/car-smash/14.png",
+      "source": "打飞/14.png",
+      "sha256": "d8265e7b8c015812e34d544a20bd6d5d3bc14e1931518c9f8d2a2045062ed3cd"
+    },
+    {
+      "path": "./assets/forward/car-smash/15.png",
+      "source": "打飞/15.png",
+      "sha256": "1483f1cc8b62587de48c43d70c66fd307eec23cbbe4ce883ecbe4a92c5d894de"
+    }
+  ],
+  "unusedFrames": [
+    "./assets/forward/car-smash/9.png",
+    "./assets/forward/car-smash/10.png",
+    "./assets/forward/car-smash/11.png",
+    "./assets/forward/car-smash/12.png",
+    "./assets/forward/car-smash/13.png",
+    "./assets/forward/car-smash/14.png",
+    "./assets/forward/car-smash/15.png"
+  ],
+  "reset": "confirmed-retreat-hard-cut"
+}

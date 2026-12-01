@@ -22,3 +22,7 @@
 .forward-themes button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 #forwardExperience:fullscreen>.forward-themes{margin:0;padding:0 24px 12px}
 @media(max-width:720px){.forward-themes button{flex:1;padding:12px 8px;font-size:11px}}
+#forwardExperience[data-mode=car] .experience-grid{height:clamp(620px,82vh,980px)}
+#forwardExperience[data-mode=car] .forward-stage{height:100%;min-height:0}
+#forwardExperience[data-mode=car] .forward-controls{height:100%;min-height:0;overflow:auto;box-sizing:border-box}
+@media(max-width:720px){#forwardExperience[data-mode=car] .experience-grid{height:auto}#forwardExperience[data-mode=car] .forward-stage{height:auto;aspect-ratio:1116/836}#forwardExperience[data-mode=car] .forward-controls{height:auto;overflow:visible}}
