@@ -1,9 +1,10 @@
 const clamp=v=>Math.max(0,Math.min(1,v));
 export class CarPunchMotion {
  constructor(){this.turn=7;this.reset();}
- reset(){this.frame=0;this.position=0;this.depth=0;this.phase='wait-start';this.startDepth=0;this.front=null;this.forwardMax=0;this.last=null;this.recovering=true;this.buffer=[];this.history=[];this.startSamples=[];this.frontSamples=[];this.pull=[];}
+ reset(){this.rounds=0;this.frame=0;this.position=0;this.depth=0;this.phase='wait-start';this.startDepth=0;this.front=null;this.forwardMax=0;this.last=null;this.recovering=true;this.buffer=[];this.history=[];this.startSamples=[];this.frontSamples=[];this.pull=[];}
  invalidate(){this.recovering=true;this.buffer=[];this.pull=[];this.frontSamples=[];this.startSamples=[];return this.snapshot();}
- snapshot(){return {frame:this.frame,position:this.position,depth:this.depth,phase:this.phase,front:this.front,retreatTime:this.pull.length?this.pull.at(-1).time-this.pull[0].time:0};}
+ completeRound(){const rounds=this.rounds+1;this.reset();this.rounds=rounds;return this.snapshot();}
+ snapshot(){return {rounds:this.rounds,frame:this.frame,position:this.position,depth:this.depth,phase:this.phase,front:this.front,retreatTime:this.pull.length?this.pull.at(-1).time-this.pull[0].time:0};}
  update(raw,now,point={x:0,y:0}){
   if(!Number.isFinite(raw)||!Number.isFinite(now)||!Number.isFinite(point.x)||!Number.isFinite(point.y))return this.invalidate();raw=Math.max(0,raw);
   if(!this.recovering&&this.last&&(now-this.last.time>100||Math.abs(raw-this.last.raw)>.24||Math.hypot(point.x-this.last.point.x,point.y-this.last.point.y)>.25))this.invalidate();
@@ -26,7 +27,7 @@ export class CarPunchMotion {
    if(this.pull.length>=3&&now-this.pull[0].time>=100){
     const first=this.pull[0],last=this.pull.at(-1),trend=first.raw-last.raw;
     const noForwardSpike=this.pull.every((v,i)=>i===0||v.raw-this.pull[i-1].raw<=distance*.05);
-    if(trend>=distance*.01&&noForwardSpike){this.frame=0;this.position=0;this.phase='wait-start';this.startSamples=[];this.pull=[];this.forwardMax=this.startDepth;}
+    if(trend>=distance*.01&&noForwardSpike)return this.completeRound();
    }
   }else this.pull=[];
   return this.snapshot();
