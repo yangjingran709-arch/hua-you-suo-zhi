@@ -1,4 +1,4 @@
-import {CarPunchMotion} from './car-punch-core.mjs?v=car-repeat-20261202';
+import {TimedCarPunchMotion as CarPunchMotion} from './car-punch-core.mjs?v=car-timed-20261202';
 import {ForwardMotion, handSignal, calibrationRange, median, clamp} from './forward-core.mjs?v=pacific-20261201';
 const $ = s => document.querySelector(s);
 const section = $('#forwardExperience'), artwork = $('#forwardArtwork'), status = $('#forwardStatus');
@@ -13,18 +13,25 @@ const imageCache=new Map();
 let images = [], detector, modelPromise, stream, running = false, busy = false;
 let generation = 0, raf = 0, videoTime = -1, lastSignal = 0, lastResult = 0;
 let selectedHand = null, far = null, near = null, collecting = null, reacquire = false;
-let lastPosition = null,carCalibration=null;
+let lastPosition = null,carCalibration=null,carResetTimer=null;
 const say = message => {if(status.textContent !== message) status.textContent = message;};
+function cancelCarReset(){if(carResetTimer!==null){clearTimeout(carResetTimer);carResetTimer=null;}}
+function syncCarReset(){
+ if(theme.mode!=='car'||!running||motion.phase!=='locked'){cancelCarReset();return;}
+ if(carResetTimer!==null)return;const current=motion,token=generation;
+ carResetTimer=setTimeout(()=>{carResetTimer=null;if(!running||token!==generation||motion!==current||theme.mode!=='car')return;motion.tick(performance.now());render();if(motion.phase==='wait-start')say('本轮已完成，画面与进度条已自动归零。前后位置已保留，收回起点后可直接开始下一轮。');},Math.max(1,1000-(performance.now()-motion.lockedAt)));
+}
 function render(frame = motion.frame, position = motion.position) {
   if (!images.length) return;
   artwork.src = images[frame].src;
   artwork.hidden = false;
   $('#forwardEmpty').hidden = true;
   $('#forwardFrame').textContent = `第 ${frame+1} / ${theme.count} 帧`;
-  $('#forwardPhase').textContent = theme.mode==='car'?(motion.phase==='locked'?'第 8 帧锁定 · 后撤确认':motion.phase==='wait-start'?'先回到后方起点':'有效前推 · 1—8 帧'):motion.phase === 'forward' ? `后 → 前 · 1—${theme.turn} 帧` : `前 → 后 · ${theme.turn}—${theme.count} 帧`;
-  scrub.value = position;
+  $('#forwardPhase').textContent = theme.mode==='car'?(motion.phase==='locked'?'第 8 帧 · 约 1 秒后自动归零':motion.phase==='wait-start'?'先回到后方起点':'有效前推 · 1—8 帧'):motion.phase === 'forward' ? `后 → 前 · 1—${theme.turn} 帧` : `前 → 后 · ${theme.turn}—${theme.count} 帧`;
+  scrub.value = position;syncCarReset();
 }
 function stop(message='体验已结束，画面已保留。') {
+  cancelCarReset();
   generation++;running=false;busy=false;collecting=null;if(theme.mode==='car')motion.invalidate();cancelAnimationFrame(raf);
   stream?.getTracks().forEach(track=>track.stop());stream=null;video.srcObject=null;
   start.textContent='开始手势体验';start.disabled=!images.length;
@@ -92,10 +99,10 @@ function selectTheme(key){
   $('#forwardReset').textContent=theme.mode==='car'?'回到首帧（保留位置）':'回到首帧 / 重新校准';
   $('#forwardFrame').textContent=`第 1 / ${theme.count} 帧`;
   $('#forwardPhase').textContent=`后 → 前 · 1—${theme.turn} 帧`;
-  $('#forwardStrokeHelp').textContent=theme.mode==='car'?'前推只增加第 1—8 帧，轻微回摆保持。第 8 帧锁定后，后撤达到本次有效挥拳距离的 30%，且连续 100 毫秒整体后撤，才硬切回第 1 帧。丢手或位置突变会清除确认计时，保持当前画面。每轮结束画面与进度条自动归零，前后位置保留。收回起始区域后可直接开始下一轮，无需重复记录。':`后方向前：第 1—${theme.turn} 帧。到达前方后收回：第 ${theme.turn}—${theme.count} 帧。手停时画面停，松拳或离开镜头时保留当前帧。一轮结束后，再向前挥拳即可重复。`;
+  $('#forwardStrokeHelp').textContent=theme.mode==='car'?'前推只增加第 1—8 帧，轻微回摆保持。到达第 8 帧后停留约 1 秒，画面和进度条自动回到初始状态，不需要点击按钮或确认收拳。前后位置保持记录，拳头回到起始区域后即可继续下一轮。中途丢手或突变保持进度，末帧的自动复位不依赖手继续留在镜头中。':`后方向前：第 1—${theme.turn} 帧。到达前方后收回：第 ${theme.turn}—${theme.count} 帧。手停时画面停，松拳或离开镜头时保留当前帧。一轮结束后，再向前挥拳即可重复。`;
   $('#forwardImageHelp').textContent=`仅切换提供的 ${theme.count} 张原图，不重绘、裁剪、混合或修改原图。无需摄像头时，可拖动滑杆或用方向键逐帧查看。`;
   section.dataset.mode=theme.mode||'original';
-  $('#forwardInstructions').textContent=theme.mode==='car'?'保持握拳与拳头朝向，用同一只手从后方向镜头推进。第 8 帧停住后，向后收拳达到有效行程的 30% 并保持后撤趋势；确认后立即切回首帧。左右手任选一只，图像仅在浏览器本地处理。':'保持握拳与拳头朝向，将手从离镜头较远的位置挥向镜头，再慢慢收回。左右手任选一只，全程用同一只手。';
+  $('#forwardInstructions').textContent=theme.mode==='car'?'保持握拳与拳头朝向，用同一只手从后方向镜头推进。第 8 帧停留约 1 秒后会自动切回首帧、进度条归零，无需手动操作。收拳回到起点即可继续下一轮，前后位置会保留。左右手任选一只，图像仅在浏览器本地处理。':'保持握拳与拳头朝向，将手从离镜头较远的位置挥向镜头，再慢慢收回。左右手任选一只，全程用同一只手。';
   section.style.setProperty('--forward-red',theme.red);section.style.setProperty('--forward-ratio',theme.ratio);
   document.querySelectorAll('[data-forward-theme]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.forwardTheme===key)));
   say(restored?'已记住前后两个位置，点击开始后收回起始区域即可连续挥拳。':'先记录后方与前方位置，再开始挥拳。摄像头图像仅在浏览器本地处理。');
@@ -144,7 +151,7 @@ function results(result){
   if(theme.mode==='car'){
     const depth=Math.max(0,(signal.size-far)/(near-far));
     const state=motion.update(depth,now,{x:signal.x,y:signal.y});render(state.frame,state.position);
-    say(state.phase==='locked'?'第 8 帧已锁定。后撤至少 30% 并连续保持后撤趋势 100 毫秒后，立即切回首帧。':state.phase==='wait-start'?(state.rounds?`第 ${state.rounds} 轮已完成，画面与进度条已归零。前后位置保留；收回起点后直接开始下一轮。`:'已在首帧，前后位置已保留。收回起点后即可向前挥拳。'):'有效向前推进中 · 轻微回摆保持当前帧。');return;
+    say(state.phase==='locked'?'本轮动作已完成，停留约 1 秒后自动回到首帧、进度条归零。无需点击按钮。':state.phase==='wait-start'?(state.rounds?`第 ${state.rounds} 轮已完成，画面与进度条已归零。前后位置保留；收回起点后直接开始下一轮。`:'已在首帧，前后位置已保留。收回起点后即可向前挥拳。'):'有效向前推进中 · 轻微回摆保持当前帧。');return;
   }
   // Reacquisition cannot jump the artwork to a different point in the gesture.
   if(!calibrationRange(far,near)){say('请先记录后方起点与前方终点。');return;}

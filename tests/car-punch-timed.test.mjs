@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {TimedCarPunchMotion} from '../car-punch-core.mjs';
+function setup(){const m=new TimedCarPunchMotion();let now=0;const tick=(raw,n=1)=>{for(let i=0;i<n;i++)m.update(raw,now+=40);};return {m,tick,now:()=>now};}
+function finish(s){s.tick(0,8);for(const d of [.2,.4,.6,.8,1])s.tick(d,3);while(s.m.phase!=='locked')s.tick(1);}
+test('end pose waits one second and resets frame/slider without further hand observations',()=>{const s=setup();finish(s);const at=s.m.lockedAt;s.m.invalidate();assert.equal(s.m.tick(at+999).frame,7);const state=s.m.tick(at+1000);assert.equal(state.frame,0);assert.equal(state.position,0);assert.equal(state.depth,0);assert.equal(state.phase,'wait-start');assert.equal(state.rounds,1);});
+test('early withdrawal cannot reset before one second, and staying forward cannot retrigger',()=>{const s=setup();finish(s);s.tick(.1,8);assert.equal(s.m.frame,7);s.m.tick(s.m.lockedAt+1000);s.tick(1,12);assert.equal(s.m.frame,0);s.tick(0,12);assert.equal(s.m.phase,'forward');});

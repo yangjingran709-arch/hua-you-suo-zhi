@@ -95,5 +95,6 @@
     "./assets/forward/car-smash/14.png",
     "./assets/forward/car-smash/15.png"
   ],
-  "reset": "confirmed-retreat-hard-cut"
+  "reset": "one-second-after-completion",
+  "resetDelayMs": 1000
 }

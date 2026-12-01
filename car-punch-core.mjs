@@ -33,3 +33,14 @@ export class CarPunchMotion {
   return this.snapshot();
  }
 }
+
+// Only the completed end pose is timed; forward frames remain gesture-controlled.
+export class TimedCarPunchMotion extends CarPunchMotion {
+ constructor(){super();}
+ reset(){super.reset();this.lockedAt=null;}
+ tick(now){if(this.phase==='locked'&&this.lockedAt!==null&&now-this.lockedAt>=1000)return this.completeRound();return this.snapshot();}
+ update(raw,now,point){
+  if(this.phase==='locked')return this.tick(now);
+  const state=super.update(raw,now,point);if(this.phase==='locked')this.lockedAt=now;return state;
+ }
+}
