@@ -1,0 +1,179 @@
+{
+  "turnFrame": 15,
+  "frames": [
+    {
+      "path": "./assets/flag-wave/1.png",
+      "source": "µîÑΦê₧/1.png",
+      "sha256": "c37a630b76b60bfeecd0c0c6330f37499a9086f7986df5f054f8755135ee498f",
+      "background": "#aa2714"
+    },
+    {
+      "path": "./assets/flag-wave/2.png",
+      "source": "µîÑΦê₧/2.png",
+      "sha256": "ec7425cd521ff8d8e2b36b4f33d82f9b0a1743dd131eaad841bd48683566d689",
+      "background": "#aa2714"
+    },
+    {
+      "path": "./assets/flag-wave/3.png",
+      "source": "µîÑΦê₧/3.png",
+      "sha256": "edd1b81f8d449f5c5c33b48f1bfc88d7e2ec59ef38538b22304e52ab30d48e7c",
+      "background": "#aa2714"
+    },
+    {
+      "path": "./assets/flag-wave/4.png",
+      "source": "µîÑΦê₧/4.png",
+      "sha256": "b9933cccd1811c4483eb34efc5ce38088077f129c676f6459dc0ba387626a188",
+      "background": "#aa2714"
+    },
+    {
+      "path": "./assets/flag-wave/5.png",
+      "source": "µîÑΦê₧/5.png",
+      "sha256": "b2b7abf2f0f891a4bc563aea628fc9cae33c9a4c7045fa15501f1bb201aed337",
+      "background": "#aa2714"
+    },
+    {
+      "path": "./assets/flag-wave/6.png",
+      "source": "µîÑΦê₧/6.png",
+      "sha256": "3f563b63dee9b20795c30696541874e24b05c4f382e266156e6f6c5d5537c321",
+      "background": "#aa2714"
+    },
+    {
+      "path": "./assets/flag-wave/7.png",
+      "source": "µîÑΦê₧/7.png",
+      "sha256": "90048f9ed9d54611a4f1231412792988b8c56d86a5e0d4bf40ac0fb38181488f",
+      "background": "#aa2714"
+    },
+    {
+      "path": "./assets/flag-wave/8.png",
+      "source": "µîÑΦê₧/8.png",
+      "sha256": "5e3ba1590f95646d79722754c6e2ce80f86df8d9e9d57005c4bef0adc876a7ea",
+      "background": "#aa2714"
+    },
+    {
+      "path": "./assets/flag-wave/9.png",
+      "source": "µîÑΦê₧/9.png",
+      "sha256": "8529fc502fed3533110990e5ca43eafe0e434dcf92ce8dc6a9a8248e707bcf8c",
+      "background": "#aa2714"
+    },
+    {
+      "path": "./assets/flag-wave/10.png",
+      "source": "µîÑΦê₧/10.png",
+      "sha256": "e3f3cada44ca327508e3e4dc896186f5f54d48eebee8af5ccaf64813f3330408",
+      "background": "#aa2714"
+    },
+    {
+      "path": "./assets/flag-wave/11.png",
+      "source": "µîÑΦê₧/11.png",
+      "sha256": "1e55648d1999ee0463585b90559228c12f3b7cfb257de76fc0d4cb68deee3002",
+      "background": "#aa2714"
+    },
+    {
+      "path": "./assets/flag-wave/12.png",
+      "source": "µîÑΦê₧/12.png",
+      "sha256": "2d59ce5b87afa5ec32dc36be186c63427ab0e2365aafa33a65d3be2e9d571b92",
+      "background": "#aa2714"
+    },
+    {
+      "path": "./assets/flag-wave/13.png",
+      "source": "µîÑΦê₧/13.png",
+      "sha256": "e32dfc9b760ecb43c292bdec2016db2a92e216453613fc47bf8812aa2d4ffab0",
+      "background": "#aa2714"
+    },
+    {
+      "path": "./assets/flag-wave/14.png",
+      "source": "µîÑΦê₧/14.png",
+      "sha256": "24c641bae3de075d3a9bad01ca167d7651e464f1104caca47811ac2863cd4098",
+      "background": "#aa2714"
+    },
+    {
+      "path": "./assets/flag-wave/15.png",
+      "source": "µîÑΦê₧/15.png",
+      "sha256": "66a3f3bdd681dd8a62d1e0d5adaf6f714795eb8275b0b74d6ab01d819901ba0f",
+      "background": "#aa2714"
+    },
+    {
+      "path": "./assets/flag-wave/16.png",
+      "source": "µîÑΦê₧/16.png",
+      "sha256": "24c641bae3de075d3a9bad01ca167d7651e464f1104caca47811ac2863cd4098",
+      "background": "#aa2714"
+    },
+    {
+      "path": "./assets/flag-wave/17.png",
+      "source": "µîÑΦê₧/17.png",
+      "sha256": "e32dfc9b760ecb43c292bdec2016db2a92e216453613fc47bf8812aa2d4ffab0",
+      "background": "#aa2714"
+    },
+    {
+      "path": "./assets/flag-wave/18.png",
+      "source": "µîÑΦê₧/18.png",
+      "sha256": "2d59ce5b87afa5ec32dc36be186c63427ab0e2365aafa33a65d3be2e9d571b92",
+      "background": "#aa2714"
+    },
+    {
+      "path": "./assets/flag-wave/19.png",
+      "source": "µîÑΦê₧/19.png",
+      "sha256": "1e55648d1999ee0463585b90559228c12f3b7cfb257de76fc0d4cb68deee3002",
+      "background": "#aa2714"
+    },
+    {
+      "path": "./assets/flag-wave/20.png",
+      "source": "µîÑΦê₧/20.png",
+      "sha256": "e3f3cada44ca327508e3e4dc896186f5f54d48eebee8af5ccaf64813f3330408",
+      "background": "#aa2714"
+    },
+    {
+      "path": "./assets/flag-wave/21.png",
+      "source": "µîÑΦê₧/21.png",
+      "sha256": "8529fc502fed3533110990e5ca43eafe0e434dcf92ce8dc6a9a8248e707bcf8c",
+      "background": "#aa2714"
+    },
+    {
+      "path": "./assets/flag-wave/22.png",
+      "source": "µîÑΦê₧/22.png",
+      "sha256": "5e3ba1590f95646d79722754c6e2ce80f86df8d9e9d57005c4bef0adc876a7ea",
+      "background": "#aa2714"
+    },
+    {
+      "path": "./assets/flag-wave/23.png",
+      "source": "µîÑΦê₧/23.png",
+      "sha256": "90048f9ed9d54611a4f1231412792988b8c56d86a5e0d4bf40ac0fb38181488f",
+      "background": "#aa2714"
+    },
+    {
+      "path": "./assets/flag-wave/24.png",
+      "source": "µîÑΦê₧/24.png",
+      "sha256": "3f563b63dee9b20795c30696541874e24b05c4f382e266156e6f6c5d5537c321",
+      "background": "#aa2714"
+    },
+    {
+      "path": "./assets/flag-wave/25.png",
+      "source": "µîÑΦê₧/25.png",
+      "sha256": "b2b7abf2f0f891a4bc563aea628fc9cae33c9a4c7045fa15501f1bb201aed337",
+      "background": "#aa2714"
+    },
+    {
+      "path": "./assets/flag-wave/26.png",
+      "source": "µîÑΦê₧/26.png",
+      "sha256": "b9933cccd1811c4483eb34efc5ce38088077f129c676f6459dc0ba387626a188",
+      "background": "#aa2714"
+    },
+    {
+      "path": "./assets/flag-wave/27.png",
+      "source": "µîÑΦê₧/27.png",
+      "sha256": "edd1b81f8d449f5c5c33b48f1bfc88d7e2ec59ef38538b22304e52ab30d48e7c",
+      "background": "#aa2714"
+    },
+    {
+      "path": "./assets/flag-wave/28.png",
+      "source": "µîÑΦê₧/28.png",
+      "sha256": "ec7425cd521ff8d8e2b36b4f33d82f9b0a1743dd131eaad841bd48683566d689",
+      "background": "#aa2714"
+    },
+    {
+      "path": "./assets/flag-wave/29.png",
+      "source": "µîÑΦê₧/29.png",
+      "sha256": "c37a630b76b60bfeecd0c0c6330f37499a9086f7986df5f054f8755135ee498f",
+      "background": "#aa2714"
+    }
+  ]
+}

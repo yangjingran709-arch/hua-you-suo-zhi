@@ -1,0 +1,8 @@
+#flagExperience .flag-stage{display:grid;place-items:center;position:relative;min-width:0;min-height:clamp(420px,70vh,900px);background:#a32b14}
+#flagArtwork{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center}
+#flagEmpty{color:var(--paper);padding:30px;text-align:center}
+#flagExperience .experience-controls .button{width:100%;justify-content:center;margin-top:10px}
+#flagStatus{font-size:12px;color:var(--red);line-height:1.8;min-height:4em}.flag-frame-label{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--muted);margin:14px 0 8px}
+#flagScrub{width:100%;accent-color:var(--red)}#flagVideo{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none}
+#flagExperience:fullscreen .flag-stage{min-height:0;height:100%}
+@media(max-width:720px){#flagExperience .flag-stage{min-height:0;aspect-ratio:4/3}#flagExperience:fullscreen .flag-stage{height:auto;min-height:200px}}
