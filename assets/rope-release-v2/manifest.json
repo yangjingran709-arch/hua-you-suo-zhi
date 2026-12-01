@@ -5,181 +5,217 @@
       "path": "./assets/rope-release-v2/1.png",
       "source": "µîúΦä▒11/1.png",
       "sha256": "fbc2f9c4d04de5e48a52dac5947a5f4766174cbf31d90dbcd7e9f0f40c4b47fe",
-      "background": "#020202"
+      "background": "#020202",
+      "displayBackground": "#960f0d"
     },
     {
       "path": "./assets/rope-release-v2/2.png",
       "source": "µîúΦä▒11/2.png",
       "sha256": "fbc2f9c4d04de5e48a52dac5947a5f4766174cbf31d90dbcd7e9f0f40c4b47fe",
-      "background": "#020202"
+      "background": "#020202",
+      "displayBackground": "#960f0d"
     },
     {
       "path": "./assets/rope-release-v2/3.png",
       "source": "µîúΦä▒11/3.png",
       "sha256": "fbc2f9c4d04de5e48a52dac5947a5f4766174cbf31d90dbcd7e9f0f40c4b47fe",
-      "background": "#020202"
+      "background": "#020202",
+      "displayBackground": "#960f0d"
     },
     {
       "path": "./assets/rope-release-v2/4.png",
       "source": "µîúΦä▒11/4.png",
       "sha256": "fbc2f9c4d04de5e48a52dac5947a5f4766174cbf31d90dbcd7e9f0f40c4b47fe",
-      "background": "#020202"
+      "background": "#020202",
+      "displayBackground": "#960f0d"
     },
     {
       "path": "./assets/rope-release-v2/5.png",
       "source": "µîúΦä▒11/5.png",
       "sha256": "1df5932f5189a9f66a83592cd5be28bf231580fb062f7a2e593c2edf385461e9",
-      "background": "#000000"
+      "background": "#000000",
+      "displayBackground": "#980e0d"
     },
     {
       "path": "./assets/rope-release-v2/6.png",
       "source": "µîúΦä▒11/6.png",
       "sha256": "c3c50a7c0073670be4962a4484dd0338ee32a29d94cfb2cc32a22524fedfcd27",
-      "background": "#000000"
+      "background": "#000000",
+      "displayBackground": "#980e0d"
     },
     {
       "path": "./assets/rope-release-v2/7.png",
       "source": "µîúΦä▒11/7.png",
       "sha256": "45c9632f606992c4cf7ce278911759d9628c5aad490fc222105dca91bb3f6a38",
-      "background": "#000000"
+      "background": "#000000",
+      "displayBackground": "#980e0d"
     },
     {
       "path": "./assets/rope-release-v2/8.png",
       "source": "µîúΦä▒11/8.png",
       "sha256": "1573c162e1cb700e3860ffd15e732ff8014cc94a206a4a7f417bf326e2e97bef",
-      "background": "#000000"
+      "background": "#000000",
+      "displayBackground": "#980e0d"
     },
     {
       "path": "./assets/rope-release-v2/9.png",
       "source": "µîúΦä▒11/9.png",
       "sha256": "39ca0efecaabed2cecf3aed12a0f398a1aacc433330376811f74405895b654de",
-      "background": "#000000"
+      "background": "#000000",
+      "displayBackground": "#980e0d"
     },
     {
       "path": "./assets/rope-release-v2/10.png",
       "source": "µîúΦä▒11/10.png",
       "sha256": "56b1b26ae7a414dde359854511739f6da13b8bda990e4c666a4487509d3304ce",
-      "background": "#000000"
+      "background": "#000000",
+      "displayBackground": "#980e0d"
     },
     {
       "path": "./assets/rope-release-v2/11.png",
       "source": "µîúΦä▒11/11.png",
       "sha256": "2b85665b6334bfb47970cd9930c20d240f80de902ca07ec9a464d22a40c2fcd7",
-      "background": "#000000"
+      "background": "#000000",
+      "displayBackground": "#980e0d"
     },
     {
       "path": "./assets/rope-release-v2/12.png",
       "source": "µîúΦä▒11/12.png",
       "sha256": "4140629bd7a529b9b6bc119306adff19d79f9bb7a037ae3fb7f371105d944473",
-      "background": "#000000"
+      "background": "#000000",
+      "displayBackground": "#980e0d"
     },
     {
       "path": "./assets/rope-release-v2/13.png",
       "source": "µîúΦä▒11/13.png",
       "sha256": "bdd628faaf17b1da7eeb0eb01bbca92fb8970e637a3fae245bb63bc902a9c510",
-      "background": "#000000"
+      "background": "#000000",
+      "displayBackground": "#980e0d"
     },
     {
       "path": "./assets/rope-release-v2/14.png",
       "source": "µîúΦä▒11/14.png",
       "sha256": "12d25149e31ad914a29563c08b64e7021ca3f5dc24c20702528da63b6dc06959",
-      "background": "#000000"
+      "background": "#000000",
+      "displayBackground": "#980e0d"
     },
     {
       "path": "./assets/rope-release-v2/15.png",
       "source": "µîúΦä▒11/15.png",
       "sha256": "f0e60ee08d0b09d9deeb2eb679c82a2377917aac71d00d3b929fd853bff8895f",
-      "background": "#000000"
+      "background": "#000000",
+      "displayBackground": "#980e0d"
     },
     {
       "path": "./assets/rope-release-v2/16.png",
       "source": "µîúΦä▒11/16.png",
       "sha256": "dc544bfabdd272f2a4470672943b2607145257c90502805cfd4f1b510acdeaad",
-      "background": "#000000"
+      "background": "#000000",
+      "displayBackground": "#980e0d"
     },
     {
       "path": "./assets/rope-release-v2/17.png",
       "source": "µîúΦä▒11/17.png",
       "sha256": "05c47d9a8cb8cee623abf64fec02a329cbcfe82b39adbec20bd39818106852fb",
-      "background": "#000000"
+      "background": "#000000",
+      "displayBackground": "#980e0d"
     },
     {
       "path": "./assets/rope-release-v2/18.png",
       "source": "µîúΦä▒11/18.png",
       "sha256": "192e7d97117498a1069ed29685aa67b0e6655a1384ee5d914092097ce867f23b",
-      "background": "#000000"
+      "background": "#000000",
+      "displayBackground": "#980e0d"
     },
     {
       "path": "./assets/rope-release-v2/19.png",
       "source": "µîúΦä▒11/19.png",
       "sha256": "04c7d1359c14f7764cfdab8f9d694f99803336732c32c80284cacff3ddbfdd4c",
-      "background": "#000000"
+      "background": "#000000",
+      "displayBackground": "#98110e"
     },
     {
       "path": "./assets/rope-release-v2/20.png",
       "source": "µîúΦä▒11/20.png",
       "sha256": "9196e642fc42036ad6f25d2700eee33454c7e9c4efd488e7cdfca84d9c057381",
-      "background": "#000000"
+      "background": "#000000",
+      "displayBackground": "#980e0d"
     },
     {
       "path": "./assets/rope-release-v2/21.png",
       "source": "µîúΦä▒11/21.png",
       "sha256": "e68d84170e8700d97dcda25e03aac1afac3d95a7fc3d716f2525bde14493a186",
-      "background": "#000000"
+      "background": "#000000",
+      "displayBackground": "#980e0d"
     },
     {
       "path": "./assets/rope-release-v2/22.png",
       "source": "µîúΦä▒11/22.png",
       "sha256": "fef80b58fee40229a8ab98674e6c349e22442cec8389f97077ade9baa8f710ee",
-      "background": "#000000"
+      "background": "#000000",
+      "displayBackground": "#980e0d"
     },
     {
       "path": "./assets/rope-release-v2/23.png",
       "source": "µîúΦä▒11/23.png",
       "sha256": "157558814bb4ff2cf9850434263e270c620b87c5b96c95acbb323767cc22c59d",
-      "background": "#000000"
+      "background": "#000000",
+      "displayBackground": "#980e0d"
     },
     {
       "path": "./assets/rope-release-v2/24.png",
       "source": "µîúΦä▒11/24.png",
       "sha256": "284df641d2b93517eb7ccf526e6814ff2bd0180847475842974402ab47cbe126",
-      "background": "#000000"
+      "background": "#000000",
+      "displayBackground": "#960e0d"
     },
     {
       "path": "./assets/rope-release-v2/25.png",
       "source": "µîúΦä▒11/25.png",
       "sha256": "76f49d8d4bbf596b05f766d170675ae6a6d98bfe65e179c9aaaa6f013330c23c",
-      "background": "#000000"
+      "background": "#000000",
+      "displayBackground": "#960f0d"
     },
     {
       "path": "./assets/rope-release-v2/26.png",
       "source": "µîúΦä▒11/26.png",
       "sha256": "c8d72835c6e2c9a272e6740321ff88d9203d512143c9b6bf6f003d4411ba6b56",
-      "background": "#000000"
+      "background": "#000000",
+      "displayBackground": "#960f0d"
     },
     {
       "path": "./assets/rope-release-v2/27.png",
       "source": "µîúΦä▒11/27.png",
       "sha256": "ac0d75b7c5834a30f04f0d17bcbeab2ddeb0467e58d8fa81f9194062981eda68",
-      "background": "#000000"
+      "background": "#000000",
+      "displayBackground": "#960f0d"
     },
     {
       "path": "./assets/rope-release-v2/28.png",
       "source": "µîúΦä▒11/28.png",
       "sha256": "f20a88e7bf966a36fdc309a5e37b7bd4904cb4fb0a651eacc16a45de5a827438",
-      "background": "#000000"
+      "background": "#000000",
+      "displayBackground": "#960f0d"
     },
     {
       "path": "./assets/rope-release-v2/29.png",
       "source": "µîúΦä▒11/29.png",
       "sha256": "f75cf84581cfb1e909d12896ce98bac30755ce329db259033d986162158514ed",
-      "background": "#000000"
+      "background": "#000000",
+      "displayBackground": "#950e0d"
     },
     {
       "path": "./assets/rope-release-v2/30.png",
       "source": "µîúΦä▒11/30.png",
       "sha256": "7031354b31cdcf06957c79521d482c9de8b2f1bc123b80e975ea4c1e95ef10b3",
-      "background": "#000000"
+      "background": "#000000",
+      "displayBackground": "#950e0e"
     }
+  ],
+  "displayRect": [
+    180,
+    0,
+    920,
+    720
   ]
 }

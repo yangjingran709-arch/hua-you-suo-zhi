@@ -3,3 +3,12 @@
 /* The new source frames are 16:9, including their original black side regions. */
 #ropePanel .rope-stage{position:relative}#ropeArtwork{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain;object-position:center}
 @media(max-width:760px){#ropePanel .rope-stage{aspect-ratio:16/9}}
+/* Stable viewport: status wrapping and image decoding cannot change artwork geometry. */
+#ropePanel .experience-grid{height:clamp(620px,82vh,1000px);align-items:stretch}
+#ropePanel .rope-stage{height:100%;min-height:0;overflow:hidden;background:#960f0d}
+#ropePanel .experience-controls{height:100%;min-height:0;overflow:auto;box-sizing:border-box}
+#ropeStatus{min-height:4.5em;line-height:1.5}
+#ropeFrame{min-height:3em}
+#ropeArtwork{display:block;position:absolute;inset:0;width:100%;height:100%;max-height:none}
+#experience:fullscreen #ropePanel .experience-grid{height:100%}
+@media(max-width:760px){#ropePanel .experience-grid{height:auto}#ropePanel .rope-stage{height:auto;aspect-ratio:920/720;min-height:0}#ropePanel .experience-controls{height:auto;overflow:visible}}
