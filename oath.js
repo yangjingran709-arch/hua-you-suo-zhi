@@ -1,5 +1,5 @@
 import {ForwardMotion} from './forward-core.mjs?v=pacific-20261201';
-import {singleHandSignal,HandOpening} from './hand-open-core.mjs?v=hand-open-20261201';
+import {singleHandSignal,HandOpening} from './hand-open-core.mjs?v=hand-open6-20261201';
 const $=s=>document.querySelector(s),section=$('#oathExperience'),artwork=$('#oathArtwork'),video=$('#oathVideo'),start=$('#oathStart'),scrub=$('#oathScrub');
 let motion,manifest,urls=[],assetsPromise,pose,hands,stream,running=false,busy=false,generation=0,raf=0,videoTime=-1;
 const approach=new HandOpening();
@@ -21,7 +21,7 @@ function render(frame=motion?.frame??0,position=motion?.position??0){
     if(token!==renderGeneration)return;
     artwork.src=image.src;artwork.hidden=false;$('#oathEmpty').hidden=true;
     $('#oathFrame').textContent=`第 ${frame+1} / ${manifest.frames.length} 帧`;
-    $('#oathPhase').textContent=motion.phase==='forward'?'握拳 → 张开 · 1—7 帧':`张开 → 握拳 · 7—${manifest.frames.length} 帧`;
+    $('#oathPhase').textContent=motion.phase==='forward'?`握拳 → 张开 · 1—${manifest.turnFrame} 帧`:`张开 → 握拳 · ${manifest.turnFrame}—${manifest.frames.length} 帧`;
     scrub.value=position;
   }).catch(()=>say('本帧未能载入，请重新打开体验。'));
 }
@@ -34,15 +34,15 @@ function stop(message='摄像头已关闭，当前画面保留。'){
 function loadAssets(){
   if(assetsPromise)return assetsPromise;
   assetsPromise=(async()=>{
-    const r=await fetch('./assets/oath/frames.json');if(!r.ok)throw new Error('manifest');const m=await r.json();
-    if(m.frames.length<8||m.turnFrame!==7)throw new Error('frames');
+    const r=await fetch('./assets/oath/frames.json?v=hand-open6-20261201');if(!r.ok)throw new Error('manifest');const m=await r.json();
+    if(m.frames.length<3||!Number.isInteger(m.turnFrame)||m.turnFrame<2||m.turnFrame>=m.frames.length)throw new Error('frames');
     const blobs=await Promise.all(m.frames.map(async path=>{
       if(!/^\.\/assets\/oath\/[a-zA-Z0-9_.-]+$/.test(path))throw new Error('path');
       const response=await fetch(path);if(!response.ok)throw new Error('image');return response.blob();
     }));
-    manifest=m;urls=blobs.map(blob=>URL.createObjectURL(blob));motion=new ForwardMotion({frameCount:urls.length,turnFrame:7});
+    manifest=m;urls=blobs.map(blob=>URL.createObjectURL(blob));motion=new ForwardMotion({frameCount:urls.length,turnFrame:m.turnFrame});
     await imageAt(0);render();scrub.max=urls.length-1;scrub.disabled=false;start.disabled=busy;
-    $('#oathStrokeHelp').textContent=`从握拳到张开手：第 1—7 帧；从张开手到握拳：第 7—${urls.length} 帧。手停画面停，追踪丢失时保持当前帧。再次识别后，请回到暂停位置继续。`;
+    $('#oathStrokeHelp').textContent=`从握拳到张开手：第 1—${m.turnFrame} 帧；从张开手到握拳：第 ${m.turnFrame}—${urls.length} 帧。手停画面停，追踪丢失时保持当前帧。再次识别后，请回到暂停位置继续。`;
   })().catch(error=>{assetsPromise=null;start.disabled=true;say('逐帧素材未能载入，请收起后重新打开重试。');throw error;});return assetsPromise;
 }
 const scripts=new Map();
@@ -58,10 +58,11 @@ function loadScript(name,path){
   });scripts.set(name,promise);return promise;
 }
 function receive(poseResult,handResult,now){
-  const signal=singleHandSignal(poseResult.poseLandmarks,handResult,approach.side,video.videoWidth/video.videoHeight||4/3);
+  const signal=singleHandSignal(poseResult.poseLandmarks,handResult,approach.lock?{...approach.lock,allowLabelCorrection:now-lastSignal<450&&!reacquire}:null,video.videoWidth/video.videoHeight||4/3);
   if(signal.reason){
+    reacquire=true;
     if(approach.baseline===null){approach.samples=[];approach.pendingSide=null;}
-    if(now-lastSignal>450){reacquire=true;say(signal.reason==='same-hand'?'请让同一只手重新入镜，画面保持当前帧。':'请将一只手清晰放入镜头，画面保持当前帧。');}return;
+    if(now-lastSignal>450){reacquire=true;say(signal.reason==='one-hand'?'请只保留一只手在镜头内，画面保持当前帧。':signal.reason==='same-hand'?'请让同一只手重新入镜，画面保持当前帧。':'请将一只手清晰放入镜头，画面保持当前帧。');}return;
   }
   const lost=now-lastSignal>450;lastSignal=now;
   const measured=approach.update(signal);
@@ -70,7 +71,7 @@ function receive(poseResult,handResult,now){
   if(lost)reacquire=true;
   if(reacquire){const target=motion.depth??0;if(Math.abs(progress-target)>.15){say(target<.15?'请先握拳回到起点。':'请将手恢复到暂停时的开合程度，继续控制画面。');return;}reacquire=false;lastResult=now;}
   const state=motion.update(progress,lastResult?now-lastResult:50);lastResult=now;render(state.frame,state.position);
-  say(state.phase==='done'?'已完成一轮。再次张开手可重新开始。':state.phase==='forward'?'慢慢张开手，画面随张开程度推进到第 7 帧。':'慢慢握拳，画面随闭合程度进入回程。');
+  say(state.phase==='done'?'已完成一轮。再次张开手可重新开始。':state.phase==='forward'?`慢慢张开手，画面随张开程度推进到第 ${manifest.turnFrame} 帧。`:'慢慢握拳，画面随闭合程度进入回程。');
 }
 async function detect(token){
   if(!running||token!==generation)return;

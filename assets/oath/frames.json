@@ -12,7 +12,7 @@
     "./assets/oath/11.png",
     "./assets/oath/12.png"
   ],
-  "turnFrame": 7,
+  "turnFrame": 6,
   "sourceFiles": [
     {
       "frame": 1,
@@ -70,5 +70,5 @@
       "sha256": "1883c4ab7b67cf52aeaf072bde5d854bbed7e117b2db58c560a64dad2bfa0fea"
     }
   ],
-  "note": "用户确认原文件编号标注有误：7.png 为实际第 6 帧，后续顺延。共 11 帧，转折为实际第 7 帧（8.png）。"
+  "note": "用户确认原文件编号标注有误：7.png 为实际第 6 帧，后续顺延。共 11 帧，按最新要求转折为实际第 6 帧（7.png）。"
 }

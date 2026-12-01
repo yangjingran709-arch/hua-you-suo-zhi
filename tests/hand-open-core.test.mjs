@@ -37,16 +37,59 @@ test('Pose wrist association stabilizes the chosen hand without requiring the he
  assert.equal(singleHandSignal(pose,hands(0,'Left')).side,'Left');
  assert.equal(singleHandSignal(null,hands(0,'Left')).side,'Right');
 });
-test('opening reaches frame 7 and closing reaches last frame, visiting every source frame',()=>{
- const tracker=new HandOpening(),motion=new ForwardMotion({frameCount:11,turnFrame:7}),out=new Set(),back=new Set();
+test('opening reaches frame 6 and closing reaches last frame, visiting every source frame',()=>{
+ const tracker=new HandOpening(),motion=new ForwardMotion({frameCount:11,turnFrame:6}),out=new Set(),back=new Set();
  for(let i=0;i<3;i++)tracker.update(singleHandSignal(null,hands(0)));
  for(let i=0;i<=100;i++)out.add(motion.update(tracker.update(singleHandSignal(null,hands(i/100))).progress,50).frame);
- for(let i=0;i<20;i++)motion.update(1,50);assert.equal(motion.frame,6);
+ for(let i=0;i<20;i++)motion.update(1,50);assert.equal(motion.frame,5);
  for(let i=100;i>=0;i--)back.add(motion.update(tracker.update(singleHandSignal(null,hands(i/100))).progress,50).frame);
  for(let i=0;i<20;i++)motion.update(0,50);assert.equal(motion.frame,10);
- assert.deepEqual([...out],[0,1,2,3,4,5,6]);assert.deepEqual([...back],[6,7,8,9,10]);
+ assert.deepEqual([...out],[0,1,2,3,4,5]);assert.deepEqual([...back],[5,6,7,8,9,10]);
 });
 test('hand with missing/degenerate points or low confidence pauses instead of inventing progress',()=>{
  assert.equal(fingerOpenness([]),null);assert.equal(fingerOpenness(Array.from({length:21},()=>({x:0,y:0}))),null);
  const h=hands(.5);h.multiHandedness[0].score=.1;assert.equal(singleHandSignal(null,h).reason,'hand');
+});
+
+test('both Hands labels can independently lock and complete a full opening-closing cycle',()=>{
+ for(const label of ['Left','Right']){
+  const t=new HandOpening(),fist=singleHandSignal(null,hands(0,label));for(let i=0;i<3;i++)t.update(fist);
+  assert.equal(t.update(singleHandSignal(null,hands(1,label),t.lock)).progress,1);
+  assert.equal(t.update(singleHandSignal(null,hands(0,label),t.lock)).progress,0);
+  assert.equal(singleHandSignal(null,hands(1,label==='Left'?'Right':'Left'),t.lock).reason,'same-hand');
+ }
+});
+test('camera-distance scaling and arbitrary model z changes do not affect openness or progress',()=>{
+ const lm=landmarks(.64),base=fingerOpenness(lm),t=new HandOpening();for(let i=0;i<3;i++)t.update(singleHandSignal(null,hands(0)));
+ const expected=t.update(singleHandSignal(null,hands(.64),t.lock)).progress;
+ for(const scale of [.35,.7,1,1.8,2.5]){
+  const transformed=lm.map((p,i)=>({...p,x:(p.x-.5)*scale+.45,y:(p.y-.5)*scale+.4,z:Math.sin(i)*scale*4}));
+  assert.ok(Math.abs(fingerOpenness(transformed)-base)<1e-8);
+  const data={multiHandLandmarks:[transformed],multiHandedness:[{label:'Left',score:.99}]};
+  assert.ok(Math.abs(t.update(singleHandSignal(null,data,t.lock)).progress-expected)<1e-8);
+ }
+});
+test('changing Pose wrist-side estimate cannot relabel or block an already locked hand',()=>{
+ const t=new HandOpening();for(let i=0;i<3;i++)t.update(singleHandSignal(null,hands(0,'Left')));
+ const pose=Array.from({length:33},()=>({x:0,y:0,visibility:0}));pose[15]={x:.5,y:.85,visibility:1};
+ const signal=singleHandSignal(pose,hands(1,'Left'),t.lock);assert.equal(signal.side,'Left');assert.equal(signal.label,'Left');
+ assert.equal(t.update(signal).progress,1);assert.equal(t.lock.label,'Left');
+});
+
+test('two hands pause control instead of mixing openness or choosing another hand',()=>{
+ const a=hands(0,'Left'),b=hands(1,'Right');
+ assert.equal(singleHandSignal(null,{multiHandLandmarks:[...a.multiHandLandmarks,...b.multiHandLandmarks],multiHandedness:[...a.multiHandedness,...b.multiHandedness]}).reason,'one-hand');
+});
+test('handedness label flicker during continuous same-wrist tracking does not block right or left hand',()=>{
+ const t=new HandOpening();for(let i=0;i<3;i++)t.update(singleHandSignal(null,hands(0,'Left')));
+ const corrected=singleHandSignal(null,hands(1,'Right'),{...t.lock,allowLabelCorrection:true});
+ assert.equal(corrected.sameTrack,true);assert.equal(t.update(corrected).progress,1);
+ assert.equal(t.lock.label,'Right');
+ assert.equal(singleHandSignal(null,hands(0,'Left'),{...t.lock,allowLabelCorrection:false}).reason,'same-hand');
+});
+test('mirrored right-hand and left-hand landmark geometry gives identical opening values',()=>{
+ for(const opening of [0,.4,.55,.7,1]){
+  const lm=landmarks(opening),mirrored=lm.map(p=>({...p,x:1-p.x}));
+  assert.ok(Math.abs(fingerOpenness(lm)-fingerOpenness(mirrored))<1e-8);
+ }
 });
