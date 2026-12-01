@@ -4,6 +4,7 @@ import {singleHandSignal,HandOpening} from './hand-open-core.mjs?v=poster-stable
 const $=s=>document.querySelector(s),section=$('#oathExperience'),artwork=$('#oathArtwork'),video=$('#oathVideo'),start=$('#oathStart'),scrub=$('#oathScrub');
 let motion,manifest,urls=[],assetsPromise,hands,stream,running=false,busy=false,generation=0,raf=0,videoTime=-1;
 let theme='reveal',assetGeneration=0;
+const themeAssets={reveal:{directory:'poster-reveal',file:'frames.json?v=poster-stable-20261201',count:11,turn:6},wochi:{directory:'wochi',file:'manifest.json?v=wochi-20261201',count:11,turn:6},revolution:{directory:'revolution-song',file:'manifest.json?v=revolution-20261202',count:13,turn:7}};
 const approach=new HandOpening(),continuity=new GestureContinuity();
 let lastSignal=0,renderGeneration=0,processing=false;
 const decoded=new Map();
@@ -21,7 +22,7 @@ function render(frame=motion?.frame??0,position=motion?.position??0){
   const token=++renderGeneration;
   imageAt(frame).then(image=>{
     if(token!==renderGeneration)return;
-    artwork.src=image.src;if(theme==='wochi')section.querySelector('.oath-stage').style.background=frame===0||frame===10?'#a01819':'#a01816';else section.querySelector('.oath-stage').style.removeProperty('background');artwork.hidden=false;$('#oathEmpty').hidden=true;
+    artwork.src=image.src;if(theme==='wochi')section.querySelector('.oath-stage').style.background=frame===0||frame===10?'#a01819':'#a01816';else if(theme==='revolution')section.querySelector('.oath-stage').style.background=manifest.backgrounds[frame];else section.querySelector('.oath-stage').style.removeProperty('background');artwork.hidden=false;$('#oathEmpty').hidden=true;
     $('#oathFrame').textContent=`第 ${frame+1} / ${manifest.frames.length} 帧`;
     $('#oathPhase').textContent=motion.phase==='forward'?(theme==='wochi'?`张开 → 握拳 · 1—${manifest.turnFrame} 帧`:`握拳 → 张开 · 1—${manifest.turnFrame} 帧`):(theme==='wochi'?`握拳 → 张开 · ${manifest.turnFrame}—${manifest.frames.length} 帧`:`张开 → 握拳 · ${manifest.turnFrame}—${manifest.frames.length} 帧`);
     scrub.value=frame+1;
@@ -35,12 +36,13 @@ function stop(message='摄像头已关闭，当前画面保留。'){
 }
 function loadAssets(){
   if(assetsPromise)return assetsPromise;
-  const assetToken=assetGeneration,selected=theme;
+  const assetToken=assetGeneration,selected=theme,config=themeAssets[theme];
   assetsPromise=(async()=>{
-    const r=await fetch(selected==='wochi'?'./assets/wochi/manifest.json?v=wochi-20261201':'./assets/poster-reveal/frames.json?v=poster-stable-20261201');if(!r.ok)throw new Error('manifest');const m=await r.json();if(selected==='wochi')m.frames=m.frames.map(f=>f.path);
-    if(m.frames?.length!==11||m.turnFrame!==6||m.frames.some((path,i)=>path!==`./assets/${selected==='wochi'?'wochi':'poster-reveal'}/${i+1}.png`))throw new Error('frames');
+    const r=await fetch(`./assets/${config.directory}/${config.file}`);if(!r.ok)throw new Error('manifest');const m=await r.json();
+    if(selected!=='reveal'){m.backgrounds=m.frames.map(f=>f.background);m.frames=m.frames.map(f=>f.path);}
+    if(m.frames?.length!==config.count||m.turnFrame!==config.turn||m.frames.some((path,i)=>path!==`./assets/${config.directory}/${i+1}.png`))throw new Error('frames');
     const blobs=await Promise.all(m.frames.map(async path=>{
-      if(!/^\.\/assets\/(?:poster-reveal|wochi)\/[a-zA-Z0-9_.-]+$/.test(path))throw new Error('path');
+      if(!/^\.\/assets\/(?:poster-reveal|wochi|revolution-song)\/[a-zA-Z0-9_.-]+$/.test(path))throw new Error('path');
       const response=await fetch(path);if(!response.ok)throw new Error('image');return response.blob();
     }));
     if(assetToken!==assetGeneration)return;
@@ -68,11 +70,11 @@ function receive(handResult,now){
     if(approach.baseline===null){approach.samples=[];approach.pendingSide=null;}
     say(signal.reason==='one-hand'?'请只保留一只手，当前帧与阶段保持。':'暂未稳定识别到控制手，当前帧与阶段保持。');return;
   }
-  if(theme==='wochi'){
+  if(theme!=='reveal'){
     const index=(handResult.multiHandedness||[]).findIndex(h=>h.label===signal.label);
     const shape=fistShape(handResult.multiHandLandmarks?.[index],video.videoWidth/video.videoHeight||4/3);
-    if(!shape||(!approach.lock&&!shape.frontVisible)){continuity.missing();motion?.invalidate();say('请张开手掌正对镜头，手指清晰入镜；当前帧保持。');return;}
-    signal.openness=shape.fist;signal.fingersClosing=shape.fingers.every(v=>v>=.28);
+    if(!shape||(!approach.lock&&!shape.frontVisible)){continuity.missing();motion?.invalidate();say(theme==='wochi'?'请张开手掌正对镜头，手指清晰入镜；当前帧保持。':'请将握拳的手正对镜头，四指清晰入镜；当前帧保持。');return;}
+    signal.openness=theme==='wochi'?shape.fist:shape.openness;signal.fingersClosing=theme==='wochi'?shape.fingers.every(v=>v>=.28):shape.fingers.every(v=>v<=.72);
   }
   const tracked=continuity.observe(signal,now);
   if(!tracked.accepted){motion?.invalidate();say('正在等待连续有效识别，画面与当前阶段保持。');return;}
@@ -82,6 +84,7 @@ function receive(handResult,now){
   if(tracked.resumed)motion.invalidate();
   const state=motion.update(measured.progress,tracked.elapsed,{fingersClosing:signal.fingersClosing});render(state.frame,state.position);
   if(theme==='wochi'){say(state.phase==='done'?'已停在第 11 帧；再次握拳开始下一轮。':state.phase==='open'?'文字已相碰，保持第 6 帧；慢慢张开手掌，文字随之分开。':state.phase==='forward'?'慢慢握拳，文字按四指弯曲程度逐帧相碰。':'慢慢张开手掌，画面逐帧推进；反向握拳可沿当前段回退。');return;}
+  if(theme==='revolution'){say(state.phase==='done'?'已停在第 13 帧。再次张手开始下一轮。':state.phase==='open'?'第 7 帧已到位并保持。慢慢收拢四指，继续推进后半段。':state.phase==='forward'?'慢慢张开四指，画面随张开程度推进第 1—7 帧。':'慢慢握拳，画面随收拢程度推进第 7—13 帧；反向张手可回退。');return;}
   say(state.phase==='done'?'已停在第 11 帧。再次张手开始下一轮。':state.phase==='open'?'第 6 帧已稳定锁定。四指明显收拢并持续后，再逐步隐去。':state.phase==='forward'?'慢慢张开手；张开稳定约 120 毫秒后锁定第 6 帧。':'慢慢握拳，画面按收拢程度逐帧隐去；反向张手可回退。');
 }
 async function detect(token){
@@ -144,6 +147,14 @@ for(const button of section.querySelectorAll('[data-oath-theme]'))button.addEven
   section.querySelector('.experience-controls h3 + p').textContent='先张开一只手，手掌正对镜头。慢慢收拢四指握拳，文字由第 1 帧来到第 6 帧；再慢慢张开手掌，从第 6 帧来到第 11 帧。左右手均可，全程使用同一只手。只有手指弯曲控制帧进度，移动手的位置或远近不会控制画面。';
   $('#oathSequence').textContent='先张手：第 1 帧。握拳到位后保持第 6 帧；再逐渐张开：第 6—11 帧。手停画面停，中途反向沿当前帧段回退。';
   $('#oathArtworkHelp').textContent='直接切换上传的 11 张原始 PNG，保留所有文字、图案、边框与背景。不裁剪、不拉伸、不重绘、不叠加遮罩。无需摄像头时可使用逐帧滑杆。';
+ }
+ if(theme==='revolution'){
+  $('#oathTitle').textContent='国民革命歌 · 文字相碰撞';artwork.alt='国民革命歌：文字相碰撞的原始逐帧画面';
+  section.querySelector('.small-label').textContent='单手张合 · 握拳，张开，再握拳';
+  section.querySelector('.experience-controls h3').innerHTML='张手相碰，<br>握拳收回。';
+  section.querySelector('.experience-controls h3 + p').textContent='先将一只握拳的手正对镜头，再慢慢张开四指，画面从第 1 帧推进到第 7 帧；然后慢慢收拢成拳，从第 7 帧推进到第 13 帧。左右手均可，全程使用同一只手。张开程度 0 为握拳、1 为完全张开；只有手指关节弯曲控制进度，手的位置和远近不参与映射。';
+  $('#oathSequence').textContent='先握拳：第 1 帧。张开到位并稳定后保持第 7 帧；再逐渐握拳：第 7—13 帧。手停画面停，中途反向沿当前帧段回退。';
+  $('#oathArtworkHelp').textContent='直接切换上传的 13 张原始 PNG，保留全部文字、图案、边框、背景及笔触。不裁剪、不拉伸、不重绘、不加遮罩或渐变。无需摄像头时可使用逐帧滑杆。';
  }
  section.querySelectorAll('[data-oath-theme]').forEach(el=>el.setAttribute('aria-pressed',el===button));
  say(theme==='wochi'?'先张开一只手，再慢慢握拳。摄像头图像仅在浏览器本地处理。':'先识别握拳，再用手掌张合控制画面。摄像头图像仅在浏览器本地处理。');loadAssets().catch(()=>{});

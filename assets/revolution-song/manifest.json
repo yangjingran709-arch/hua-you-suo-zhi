@@ -1,0 +1,83 @@
+{
+  "turnFrame": 7,
+  "frames": [
+    {
+      "path": "./assets/revolution-song/1.png",
+      "source": "µëôσÇÆσêùσ╝║/1.png",
+      "sha256": "d8fb14b6c579de286492116242f8f9e171dd7153619d47057925e4b3391d27e3",
+      "background": "#a01819"
+    },
+    {
+      "path": "./assets/revolution-song/2.png",
+      "source": "µëôσÇÆσêùσ╝║/2.png",
+      "sha256": "0a65eba24fa533af6839a66109689a515745bcf30f83feaf3f01c829ad3e2546",
+      "background": "#a01816"
+    },
+    {
+      "path": "./assets/revolution-song/3.png",
+      "source": "µëôσÇÆσêùσ╝║/3.png",
+      "sha256": "c3d1e8f6ae9eff7f3a257978b4c8f757e5fdadc1569e6a54ab357e7378705e21",
+      "background": "#a01816"
+    },
+    {
+      "path": "./assets/revolution-song/4.png",
+      "source": "µëôσÇÆσêùσ╝║/4.png",
+      "sha256": "f0ec35e622d726366793c4027854a9f3aebcc8c5781e5845d6c21000d419fa41",
+      "background": "#a01816"
+    },
+    {
+      "path": "./assets/revolution-song/5.png",
+      "source": "µëôσÇÆσêùσ╝║/5.png",
+      "sha256": "0f278dcad22e1cf355a8cf76e27e14bf28d68ad4984efe55a89ce1fdd38a2c61",
+      "background": "#9e160f"
+    },
+    {
+      "path": "./assets/revolution-song/6.png",
+      "source": "µëôσÇÆσêùσ╝║/6.png",
+      "sha256": "d4a73e1e89fa575e9653615e325593b4022d16e0efcac4b31b876297299b0729",
+      "background": "#a01816"
+    },
+    {
+      "path": "./assets/revolution-song/7.png",
+      "source": "µëôσÇÆσêùσ╝║/7.png",
+      "sha256": "b8155d4f7593ef0529a75d8b96acd6db73e6395edaa560e01fe323ce4fa99663",
+      "background": "#a01816"
+    },
+    {
+      "path": "./assets/revolution-song/8.png",
+      "source": "µëôσÇÆσêùσ╝║/8.png",
+      "sha256": "d4a73e1e89fa575e9653615e325593b4022d16e0efcac4b31b876297299b0729",
+      "background": "#a01816"
+    },
+    {
+      "path": "./assets/revolution-song/9.png",
+      "source": "µëôσÇÆσêùσ╝║/9.png",
+      "sha256": "0f278dcad22e1cf355a8cf76e27e14bf28d68ad4984efe55a89ce1fdd38a2c61",
+      "background": "#9e160f"
+    },
+    {
+      "path": "./assets/revolution-song/10.png",
+      "source": "µëôσÇÆσêùσ╝║/10.png",
+      "sha256": "f0ec35e622d726366793c4027854a9f3aebcc8c5781e5845d6c21000d419fa41",
+      "background": "#a01816"
+    },
+    {
+      "path": "./assets/revolution-song/11.png",
+      "source": "µëôσÇÆσêùσ╝║/11.png",
+      "sha256": "c3d1e8f6ae9eff7f3a257978b4c8f757e5fdadc1569e6a54ab357e7378705e21",
+      "background": "#a01816"
+    },
+    {
+      "path": "./assets/revolution-song/12.png",
+      "source": "µëôσÇÆσêùσ╝║/12.png",
+      "sha256": "0a65eba24fa533af6839a66109689a515745bcf30f83feaf3f01c829ad3e2546",
+      "background": "#a01816"
+    },
+    {
+      "path": "./assets/revolution-song/13.png",
+      "source": "µëôσÇÆσêùσ╝║/13.png",
+      "sha256": "d8fb14b6c579de286492116242f8f9e171dd7153619d47057925e4b3391d27e3",
+      "background": "#a01819"
+    }
+  ]
+}

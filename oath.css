@@ -16,3 +16,5 @@
 #oathExperience[data-theme=wochi] .oath-stage{background:#a01816}
 #oathExperience[data-theme=wochi] #oathArtwork{-webkit-mask-image:none;mask-image:none}
 @media(max-width:720px){#oathExperience[data-theme=wochi] .oath-stage{aspect-ratio:4/3}}
+#oathExperience[data-theme=revolution] #oathArtwork{-webkit-mask-image:none;mask-image:none}
+@media(max-width:720px){#oathExperience[data-theme=revolution] .oath-stage{aspect-ratio:4/3}}
