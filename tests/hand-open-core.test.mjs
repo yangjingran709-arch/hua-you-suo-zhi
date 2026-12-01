@@ -93,3 +93,7 @@ test('mirrored right-hand and left-hand landmark geometry gives identical openin
   assert.ok(Math.abs(fingerOpenness(lm)-fingerOpenness(mirrored))<1e-8);
  }
 });
+test('single fingertip outlier cannot dominate whole-hand openness',()=>{
+ const open=landmarks(1);open[8]={x:.5,y:.8,z:0};
+ assert.ok(fingerOpenness(open)>.88);
+});
