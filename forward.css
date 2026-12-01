@@ -1,0 +1,17 @@
+#forwardExperience .forward-stage{background:var(--paper);display:grid;place-items:center;min-height:0;aspect-ratio:3/4;max-height:85vh}
+#forwardArtwork{display:block;width:100%;height:100%;object-fit:contain;min-height:0;max-height:85vh}
+#forwardArtwork[hidden]{display:none}
+#forwardExperience .forward-empty{padding:32px;color:var(--red);line-height:1.8;text-align:center}
+#forwardExperience .forward-controls h3{font-size:28px;line-height:1.4}
+#forwardExperience .forward-controls p{font-size:12px;line-height:1.9}
+#forwardExperience .forward-controls .button{width:100%;justify-content:center;margin-top:10px;white-space:normal}
+#forwardStatus{color:var(--red);min-height:4em}
+.forward-calibration{display:flex;gap:8px;margin:15px 0}
+.forward-calibration button{flex:1;padding:10px 6px;font-size:11px;border:1px solid var(--line);background:transparent;color:var(--red)}
+.forward-calibration button[aria-pressed=true]{background:var(--red);color:var(--paper)}
+#forwardScrub{width:100%;accent-color:var(--red)}
+.forward-frame-label{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin:14px 0 8px}
+#forwardVideo{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none}
+#forwardExperience:fullscreen .forward-stage{aspect-ratio:auto;max-height:none}
+#forwardExperience:fullscreen #forwardArtwork{max-height:calc(100dvh - 80px)}
+@media(max-width:720px){#forwardExperience .forward-stage{aspect-ratio:3/4;max-height:none}#forwardArtwork{max-height:none}#forwardExperience:fullscreen .forward-stage{min-height:260px}}

@@ -20,3 +20,6 @@ $('#experienceFullscreen').addEventListener('click',async()=>{try{if(document.fu
 $('#hideExperienceControls').addEventListener('click',()=>{$('#experience').classList.add('controls-hidden');$('#restoreExperienceControls').hidden=false;});$('#restoreExperienceControls').addEventListener('click',()=>{$('#experience').classList.remove('controls-hidden');$('#restoreExperienceControls').hidden=true;});
 $('.close-experience').addEventListener('click',()=>{stop();$('#experience').hidden=true;$('#gestures').scrollIntoView({behavior:'smooth'});});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&(running||busy))stop('页面已离开，摄像头已关闭。');});window.addEventListener('pagehide',()=>stop());
+
+// Release the existing camera before the forward experience opens.
+document.addEventListener("gesture-session-start",event=>{if(event.detail!=="both"&&(running||busy))stop();});
