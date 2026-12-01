@@ -1,0 +1,95 @@
+{
+  "turnFrame": 8,
+  "frames": [
+    {
+      "path": "./assets/cloud-window/1.png",
+      "source": "云朵1/1.png",
+      "sha256": "b1c8e5be401e357479dfb320789408685221458661ebb515f34d6abccca63fc2",
+      "background": "#961717"
+    },
+    {
+      "path": "./assets/cloud-window/2.png",
+      "source": "云朵1/2.png",
+      "sha256": "f1fe5ecdc7730942a8910cc9406b484d426958f254897a8754379eaeb645cdd5",
+      "background": "#961717"
+    },
+    {
+      "path": "./assets/cloud-window/3.png",
+      "source": "云朵1/3.png",
+      "sha256": "4166e0e83a73b6ea3b76129f5b6475d00323598421bccffd17d0a5f443f6076c",
+      "background": "#961712"
+    },
+    {
+      "path": "./assets/cloud-window/4.png",
+      "source": "云朵1/4.png",
+      "sha256": "27b20b6d5f30b63efbfb833cb64edff2ddbe03289b0c039930cc0244fa45aecb",
+      "background": "#961717"
+    },
+    {
+      "path": "./assets/cloud-window/5.png",
+      "source": "云朵1/5.png",
+      "sha256": "a691a0a493ca0cf9d2160bc7ab7d39bd9ca46f05b6283fd3fa579c1c2247821e",
+      "background": "#961717"
+    },
+    {
+      "path": "./assets/cloud-window/6.png",
+      "source": "云朵1/6.png",
+      "sha256": "f8871582379237ea4dbc9747c330579707b0cf44dc71ce0e5730352306622189",
+      "background": "#961717"
+    },
+    {
+      "path": "./assets/cloud-window/7.png",
+      "source": "云朵1/7.png",
+      "sha256": "6dcb355229d9bd8ac79f925f75c582e729222685ecda4e9a160da3e34a9fb84f",
+      "background": "#961717"
+    },
+    {
+      "path": "./assets/cloud-window/8.png",
+      "source": "云朵1/8.png",
+      "sha256": "f473745e94e05b3e6fe04c3e1685e1440c2ac02405226420f4a296788a2acbfa",
+      "background": "#961717"
+    },
+    {
+      "path": "./assets/cloud-window/9.png",
+      "source": "云朵1/9.png",
+      "sha256": "6dcb355229d9bd8ac79f925f75c582e729222685ecda4e9a160da3e34a9fb84f",
+      "background": "#961717"
+    },
+    {
+      "path": "./assets/cloud-window/10.png",
+      "source": "云朵1/10.png",
+      "sha256": "f8871582379237ea4dbc9747c330579707b0cf44dc71ce0e5730352306622189",
+      "background": "#961717"
+    },
+    {
+      "path": "./assets/cloud-window/11.png",
+      "source": "云朵1/11.png",
+      "sha256": "a691a0a493ca0cf9d2160bc7ab7d39bd9ca46f05b6283fd3fa579c1c2247821e",
+      "background": "#961717"
+    },
+    {
+      "path": "./assets/cloud-window/12.png",
+      "source": "云朵1/12.png",
+      "sha256": "27b20b6d5f30b63efbfb833cb64edff2ddbe03289b0c039930cc0244fa45aecb",
+      "background": "#961717"
+    },
+    {
+      "path": "./assets/cloud-window/13.png",
+      "source": "云朵1/13.png",
+      "sha256": "4166e0e83a73b6ea3b76129f5b6475d00323598421bccffd17d0a5f443f6076c",
+      "background": "#961712"
+    },
+    {
+      "path": "./assets/cloud-window/14.png",
+      "source": "云朵1/14.png",
+      "sha256": "f1fe5ecdc7730942a8910cc9406b484d426958f254897a8754379eaeb645cdd5",
+      "background": "#961717"
+    },
+    {
+      "path": "./assets/cloud-window/15.png",
+      "source": "云朵1/15.png",
+      "sha256": "b1c8e5be401e357479dfb320789408685221458661ebb515f34d6abccca63fc2",
+      "background": "#961717"
+    }
+  ]
+}
