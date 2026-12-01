@@ -1,0 +1,66 @@
+{
+  "frameCount": 12,
+  "turnFrame": 7,
+  "frames": [
+    {
+      "path": "./assets/rope-release/1.png",
+      "source": "zhengtuo/1.png",
+      "sha256": "a15e0a6ba756d503c89fbba832facc4b8358a945473c2295fb20fa8449f07436"
+    },
+    {
+      "path": "./assets/rope-release/2.png",
+      "source": "zhengtuo/2.png",
+      "sha256": "f257afea46993ee8e2d0be8294239f03e6a95c56d91ae310be6454bbb949c931"
+    },
+    {
+      "path": "./assets/rope-release/3.png",
+      "source": "zhengtuo/3.png",
+      "sha256": "10e91986cac2c6f9de4e5f9573b062a6fc4378357026a69d1a2ef79f433565e6"
+    },
+    {
+      "path": "./assets/rope-release/4.png",
+      "source": "zhengtuo/4.png",
+      "sha256": "522dcaf99555d7d46481b1fdc6e0e544574edfc23e2c32b1f1b421f7ad8fb42b"
+    },
+    {
+      "path": "./assets/rope-release/5.png",
+      "source": "zhengtuo/5.png",
+      "sha256": "f145839f186f9a1f2c9c9dcab1f5cd07db6d33e01b28be988c915781d48242da"
+    },
+    {
+      "path": "./assets/rope-release/6.png",
+      "source": "zhengtuo/6.png",
+      "sha256": "38a376a896d9415557c1201d23a6597ed089a6e147492bb6ed4b532d0cae1430"
+    },
+    {
+      "path": "./assets/rope-release/7.png",
+      "source": "zhengtuo/7.png",
+      "sha256": "8fb880a87bd00da8cb60253bc390777990d546965b86aad6e9ba04eb92ea1145"
+    },
+    {
+      "path": "./assets/rope-release/8.png",
+      "source": "zhengtuo/8.png",
+      "sha256": "1e9f40b90c47157fe4cf49c28baa0218285e9f53c0c3c012c4dac47afd707821"
+    },
+    {
+      "path": "./assets/rope-release/9.png",
+      "source": "zhengtuo/9.png",
+      "sha256": "e729480d66f131d44cfc683dac6c27ec6dae71e0eab6a6e5568d142b346a1fe6"
+    },
+    {
+      "path": "./assets/rope-release/10.png",
+      "source": "zhengtuo/10.png",
+      "sha256": "9ee0a8d665695bbe731e1d03cd1b3ef8c57b07736620d86edc6b9c96a9730e23"
+    },
+    {
+      "path": "./assets/rope-release/11.png",
+      "source": "zhengtuo/12.png",
+      "sha256": "f257afea46993ee8e2d0be8294239f03e6a95c56d91ae310be6454bbb949c931"
+    },
+    {
+      "path": "./assets/rope-release/12.png",
+      "source": "zhengtuo/13.png",
+      "sha256": "eb1dc7dd9eaab824f91fe8449d8bdb13acdcea02a97359c7b5ed1094a4d9bac0"
+    }
+  ]
+}
