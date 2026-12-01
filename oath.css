@@ -1,0 +1,11 @@
+#oathExperience .oath-stage{position:relative;min-width:0;min-height:clamp(420px,70vh,900px);background:#951613;display:grid;place-items:center;width:100%}
+#oathArtwork{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center}
+#oathEmpty{color:var(--paper);padding:30px;text-align:center;line-height:1.8}
+#oathExperience .experience-controls .button{width:100%;justify-content:center;margin-top:10px}
+#oathStatus{font-size:12px;color:var(--red);line-height:1.8;min-height:4em}
+.oath-calibration{display:flex;gap:8px;margin:15px 0}.oath-calibration button{flex:1;padding:11px 5px;background:transparent;border:1px solid var(--line);color:var(--red);font:inherit;font-size:11px}
+.oath-calibration button[aria-pressed=true]{background:var(--red);color:var(--paper)}
+.oath-frame-label{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);gap:8px;margin:14px 0 8px}
+#oathScrub{width:100%;accent-color:var(--red)}#oathVideo{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none}
+#oathExperience:fullscreen .oath-stage{min-height:0;height:100%}
+@media(max-width:720px){#oathExperience .oath-stage{min-height:0;aspect-ratio:16/9}#oathExperience:fullscreen .oath-stage{height:auto;min-height:200px;aspect-ratio:auto}}

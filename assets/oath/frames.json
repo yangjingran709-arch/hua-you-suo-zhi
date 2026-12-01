@@ -1,0 +1,74 @@
+{
+  "frames": [
+    "./assets/oath/1.png",
+    "./assets/oath/2.png",
+    "./assets/oath/3.png",
+    "./assets/oath/4.png",
+    "./assets/oath/5.png",
+    "./assets/oath/7.png",
+    "./assets/oath/8.png",
+    "./assets/oath/9.png",
+    "./assets/oath/10.png",
+    "./assets/oath/11.png",
+    "./assets/oath/12.png"
+  ],
+  "turnFrame": 7,
+  "sourceFiles": [
+    {
+      "frame": 1,
+      "filename": "1.png",
+      "sha256": "1883c4ab7b67cf52aeaf072bde5d854bbed7e117b2db58c560a64dad2bfa0fea"
+    },
+    {
+      "frame": 2,
+      "filename": "2.png",
+      "sha256": "8efebf541c030117bb23ba6737cc724489c7ed763d151f8bc3e7de7fcc778b1f"
+    },
+    {
+      "frame": 3,
+      "filename": "3.png",
+      "sha256": "d3f9ff94b9dbabb6d9e1c39d9d4facba21a199ce343169c1d23ef32ab9f4ba5c"
+    },
+    {
+      "frame": 4,
+      "filename": "4.png",
+      "sha256": "878e1dfe81957b8e7e06ee0de539717b7ed2db87eeec5be6e01105647e05345f"
+    },
+    {
+      "frame": 5,
+      "filename": "5.png",
+      "sha256": "97208b37ac2c32194a6527a9ad67ad3752375ede08a36ec8719247b5eb0953dc"
+    },
+    {
+      "frame": 6,
+      "filename": "7.png",
+      "sha256": "3a327e3435fa93ca29cbd4b8cf869d4b8a02605a93a893c2142796f63fa7c4dd"
+    },
+    {
+      "frame": 7,
+      "filename": "8.png",
+      "sha256": "97208b37ac2c32194a6527a9ad67ad3752375ede08a36ec8719247b5eb0953dc"
+    },
+    {
+      "frame": 8,
+      "filename": "9.png",
+      "sha256": "878e1dfe81957b8e7e06ee0de539717b7ed2db87eeec5be6e01105647e05345f"
+    },
+    {
+      "frame": 9,
+      "filename": "10.png",
+      "sha256": "d3f9ff94b9dbabb6d9e1c39d9d4facba21a199ce343169c1d23ef32ab9f4ba5c"
+    },
+    {
+      "frame": 10,
+      "filename": "11.png",
+      "sha256": "8efebf541c030117bb23ba6737cc724489c7ed763d151f8bc3e7de7fcc778b1f"
+    },
+    {
+      "frame": 11,
+      "filename": "12.png",
+      "sha256": "1883c4ab7b67cf52aeaf072bde5d854bbed7e117b2db58c560a64dad2bfa0fea"
+    }
+  ],
+  "note": "用户确认原文件编号标注有误：7.png 为实际第 6 帧，后续顺延。共 11 帧，转折为实际第 7 帧（8.png）。"
+}
