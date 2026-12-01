@@ -1,0 +1,60 @@
+{
+  "frames": [
+    "./assets/forward/pacific/1.png",
+    "./assets/forward/pacific/2.png",
+    "./assets/forward/pacific/3.png",
+    "./assets/forward/pacific/4.png",
+    "./assets/forward/pacific/5.png",
+    "./assets/forward/pacific/6.png",
+    "./assets/forward/pacific/7.png",
+    "./assets/forward/pacific/8.png",
+    "./assets/forward/pacific/9.png"
+  ],
+  "sourceFiles": [
+    {
+      "frame": 1,
+      "filename": "1.png",
+      "sha256": "f2169f08578bedf3b0a24a0d0efda5215d84e8ba542dc27d2926941c56224ec9"
+    },
+    {
+      "frame": 2,
+      "filename": "2.png",
+      "sha256": "527f1535e57ed91130240d57d1c5b8d5da302fb3c565c7f0b354e7de33838f8d"
+    },
+    {
+      "frame": 3,
+      "filename": "3.png",
+      "sha256": "fd6c3e47481413423ae75e1b882ad5213bd8a4bf8242190db042c0d887fe1e4f"
+    },
+    {
+      "frame": 4,
+      "filename": "4.png",
+      "sha256": "e8e705d7413610aa556ad35862eb2fea4f8cba93505c3aaf32ca4f21f971845c"
+    },
+    {
+      "frame": 5,
+      "filename": "5.png",
+      "sha256": "b219be81ad37ab6e9a2cc4bf4088eb9b3c823e311d0755ef4192846b8f567396"
+    },
+    {
+      "frame": 6,
+      "filename": "6.png",
+      "sha256": "e8e705d7413610aa556ad35862eb2fea4f8cba93505c3aaf32ca4f21f971845c"
+    },
+    {
+      "frame": 7,
+      "filename": "7.png",
+      "sha256": "fd6c3e47481413423ae75e1b882ad5213bd8a4bf8242190db042c0d887fe1e4f"
+    },
+    {
+      "frame": 8,
+      "filename": "8.png",
+      "sha256": "527f1535e57ed91130240d57d1c5b8d5da302fb3c565c7f0b354e7de33838f8d"
+    },
+    {
+      "frame": 9,
+      "filename": "9.png",
+      "sha256": "f2169f08578bedf3b0a24a0d0efda5215d84e8ba542dc27d2926941c56224ec9"
+    }
+  ]
+}

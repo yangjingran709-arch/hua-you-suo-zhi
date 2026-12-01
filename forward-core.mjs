@@ -19,7 +19,10 @@ export function calibrationRange(far, near) {
 }
 export const median = values => [...values].sort((a,b)=>a-b)[Math.floor(values.length/2)];
 export class ForwardMotion {
-  constructor(){ this.reset(); }
+  constructor({frameCount=8, turnFrame=4}={}){
+    if(!Number.isInteger(frameCount)||!Number.isInteger(turnFrame)||turnFrame<2||turnFrame>=frameCount) throw new RangeError('Invalid frame range');
+    this.lastFrame=frameCount-1;this.turn=turnFrame-1;this.reset();
+  }
   reset(){ this.depth = null; this.position = 0; this.phase = 'forward'; this.frame = 0; this.peak = false; }
   update(raw, dt = 40) {
     raw = clamp(raw);
@@ -30,20 +33,20 @@ export class ForwardMotion {
       this.phase = 'forward'; this.peak = false;
     }
     if (this.phase === 'forward') {
-      this.position = 3*d;
+      this.position = this.turn*d;
       if (d >= .97) this.peak = true;
       if (this.peak && d < .90) this.phase = 'return';
     }
     if (this.phase === 'return') {
-      this.position = 3+4*(1-d);
+      this.position = this.turn+(this.lastFrame-this.turn)*(1-d);
       if (d === 0) this.phase = 'done';
     }
     // Hysteresis avoids flickering at frame boundaries while retaining original pixels.
-    while(this.frame < 7 && this.position > this.frame+.60) this.frame++;
+    while(this.frame < this.lastFrame && this.position > this.frame+.60) this.frame++;
     while(this.frame > 0 && this.position < this.frame-.60) this.frame--;
     if (d === 0 && this.phase === 'forward') this.frame=0;
-    if (d === 1) this.frame=3;
-    if (this.phase === 'done') this.frame=7;
+    if (d === 1) this.frame=this.turn;
+    if (this.phase === 'done') this.frame=this.lastFrame;
     return this.snapshot();
   }
   snapshot(){return {frame:this.frame, position:this.position, phase:this.phase, depth:this.depth};}

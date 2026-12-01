@@ -1,9 +1,14 @@
-import {ForwardMotion, handSignal, calibrationRange, median, clamp} from './forward-core.mjs';
+import {ForwardMotion, handSignal, calibrationRange, median, clamp} from './forward-core.mjs?v=pacific-20261201';
 const $ = s => document.querySelector(s);
 const section = $('#forwardExperience'), artwork = $('#forwardArtwork'), status = $('#forwardStatus');
 const start = $('#forwardStart'), scrub = $('#forwardScrub'), video = $('#forwardVideo');
-const motion = new ForwardMotion();
-let images = [], assetsPromise, detector, modelPromise, stream, running = false, busy = false;
+const themes={
+  qianjin:{title:'前进月刊 · 挥锤向前',alt:'前进月刊：骑马人物挥舞锤子的原始逐帧画面',manifest:'./assets/forward/frames.json',count:8,turn:4,red:'#7b0715',ratio:'3/4',heading:'手向前，<br>画面随之向前。'},
+  pacific:{title:'太平洋劳动者 · 挥锤向下',alt:'太平洋劳动者：锤子向下砸去的原始逐帧画面',manifest:'./assets/forward/pacific/frames.json',count:9,turn:5,red:'#961717',ratio:'4/3',heading:'握拳向前，<br>锤子随之向下。'}
+};
+let theme=themes.qianjin, motion = new ForwardMotion();
+const imageCache=new Map();
+let images = [], detector, modelPromise, stream, running = false, busy = false;
 let generation = 0, raf = 0, videoTime = -1, lastSignal = 0, lastResult = 0;
 let selectedHand = null, far = null, near = null, collecting = null, reacquire = false;
 let lastPosition = null;
@@ -13,8 +18,8 @@ function render(frame = motion.frame, position = motion.position) {
   artwork.src = images[frame].src;
   artwork.hidden = false;
   $('#forwardEmpty').hidden = true;
-  $('#forwardFrame').textContent = `第 ${frame+1} / 8 帧`;
-  $('#forwardPhase').textContent = motion.phase === 'forward' ? '后 → 前 · 1—4 帧' : '前 → 后 · 4—8 帧';
+  $('#forwardFrame').textContent = `第 ${frame+1} / ${theme.count} 帧`;
+  $('#forwardPhase').textContent = motion.phase === 'forward' ? `后 → 前 · 1—${theme.turn} 帧` : `前 → 后 · ${theme.turn}—${theme.count} 帧`;
   scrub.value = position;
 }
 function stop(message='体验已结束，画面已保留。') {
@@ -44,21 +49,49 @@ function loadModel(){
   return modelPromise;
 }
 function loadAssets() {
-  if(assetsPromise) return assetsPromise;
-  assetsPromise = (async()=>{
-    const response = await fetch('./assets/forward/frames.json');
-    if(!response.ok) throw new Error('frames');
-    const manifest = await response.json();
-    if(manifest.frames?.length !== 8) throw new Error('frames');
-    const loaded = await Promise.all(manifest.frames.map(async path=>{
-      if(!/^\.\/assets\/forward\/[a-zA-Z0-9_.-]+$/.test(path)) throw new Error('path');
-      const image = new Image(); image.src = path; await image.decode(); return image;
-    }));
-    if(loaded.some(im=>im.naturalWidth!==loaded[0].naturalWidth || im.naturalHeight!==loaded[0].naturalHeight)) throw new Error('size');
-    images=loaded;render();scrub.disabled=false;start.disabled=false;
-  })().catch(error=>{assetsPromise=null;start.disabled=true;say('逐帧原图暂未载入，请稍后重试。');throw error;});
-  return assetsPromise;
+  const requestedTheme=theme;
+  let promise=imageCache.get(requestedTheme);
+  if(!promise){
+    promise=(async()=>{
+      const response=await fetch(requestedTheme.manifest);
+      if(!response.ok)throw new Error('frames');
+      const manifest=await response.json();
+      if(manifest.frames?.length!==requestedTheme.count)throw new Error('frames');
+      const loaded=await Promise.all(manifest.frames.map(async path=>{
+        if(!/^\.\/assets\/forward\/(?:pacific\/)?[a-zA-Z0-9_.-]+$/.test(path))throw new Error('path');
+        const image=new Image();image.src=path;await image.decode();return image;
+      }));
+      if(loaded.some(im=>im.naturalWidth!==loaded[0].naturalWidth||im.naturalHeight!==loaded[0].naturalHeight))throw new Error('size');
+      return loaded;
+    })().catch(error=>{imageCache.delete(requestedTheme);throw error;});
+    imageCache.set(requestedTheme,promise);
+  }
+  return promise.then(loaded=>{
+    if(theme!==requestedTheme)return;
+    images=loaded;render();scrub.disabled=false;start.disabled=busy;
+  }).catch(error=>{
+    if(theme===requestedTheme){start.disabled=true;say('逐帧原图暂未载入，请重新选择本主题重试。');}
+    throw error;
+  });
 }
+function selectTheme(key){
+  const next=themes[key];if(!next)return;
+  stop();theme=next;images=[];motion=new ForwardMotion({frameCount:theme.count,turnFrame:theme.turn});clearCalibration();
+  start.disabled=true;scrub.disabled=true;scrub.max=theme.count-1;scrub.value=0;
+  artwork.hidden=true;artwork.alt=theme.alt;
+  $('#forwardEmpty').hidden=false;$('#forwardEmpty').textContent='正在载入原图…';
+  $('#forwardTitle').textContent=theme.title;
+  $('#forwardHeading').innerHTML=theme.heading;
+  $('#forwardFrame').textContent=`第 1 / ${theme.count} 帧`;
+  $('#forwardPhase').textContent=`后 → 前 · 1—${theme.turn} 帧`;
+  $('#forwardStrokeHelp').textContent=`后方向前：第 1—${theme.turn} 帧。到达前方后收回：第 ${theme.turn}—${theme.count} 帧。手停时画面停，松拳或离开镜头时保留当前帧。一轮结束后，再向前挥拳即可重复。`;
+  $('#forwardImageHelp').textContent=`仅切换提供的 ${theme.count} 张原图，不重绘、裁剪、混合或修改原图。无需摄像头时，可拖动滑杆或用方向键逐帧查看。`;
+  section.style.setProperty('--forward-red',theme.red);section.style.setProperty('--forward-ratio',theme.ratio);
+  document.querySelectorAll('[data-forward-theme]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.forwardTheme===key)));
+  say('先记录后方与前方位置，再开始挥拳。摄像头图像仅在浏览器本地处理。');
+  loadAssets().catch(()=>{});
+}
+document.querySelectorAll('[data-forward-theme]').forEach(button=>button.addEventListener('click',()=>selectTheme(button.dataset.forwardTheme)));
 function calibrate(kind){
   if(!running) return;
   if(kind==='near' && far===null){say('请先记录后方起点。');return;}
@@ -110,7 +143,7 @@ function results(result){
   if(lastPosition && Math.hypot(signal.x-lastPosition.x,signal.y-lastPosition.y)>.3){reacquire=true;return;}
   lastPosition={x:signal.x,y:signal.y};
   const state=motion.update(depth,lastResult?now-lastResult:40);lastResult=now;render(state.frame,state.position);
-  say(state.phase==='done'?'已完成一轮。再次向前挥拳可开始下一轮。':state.phase==='return'?'收回拳头，画面随距离进入第 4—8 帧。':'握拳向镜头靠近，画面随距离进入第 1—4 帧。');
+  say(state.phase==='done'?'已完成一轮。再次向前挥拳可开始下一轮。':state.phase==='return'?`收回拳头，画面随距离进入第 ${theme.turn}—${theme.count} 帧。`:`握拳向镜头靠近，画面随距离进入第 1—${theme.turn} 帧。`);
 }
 async function detect(token){
   if(!running||token!==generation)return;
@@ -145,7 +178,7 @@ $('#forwardNear').addEventListener('click',()=>calibrate('near'));
 $('#forwardReset').addEventListener('click',()=>{clearCalibration();say(running?'已重置，请重新记录后方和前方位置。':'已回到第一帧。');});
 scrub.addEventListener('input',()=>{
   if(running||busy)stop('手动逐帧体验中。');
-  const value=Number(scrub.value);motion.position=value;motion.frame=Math.round(value);motion.depth=null;motion.phase=value<=3?'forward':'return';render(motion.frame,value);
+  const value=Number(scrub.value);motion.position=value;motion.frame=Math.round(value);motion.depth=null;motion.phase=value<=motion.turn?'forward':'return';render(motion.frame,value);
 });
 $('#forwardClose').addEventListener('click',()=>{stop();section.hidden=true;document.querySelector('[data-group="forward"]').focus();});
 $('#forwardArchive').addEventListener('click',()=>{$('[data-filter="forward"]').click();$('#archive').scrollIntoView({behavior:'smooth'});});

@@ -45,3 +45,17 @@ test('depth proxy responds to apparent size, not lateral motion',()=>{
  const larger=a.map(p=>({x:.5+(p.x-.5)*1.5,y:.7+(p.y-.7)*1.5}));
  assert.ok(Math.abs(handSignal(larger).size/handSignal(a).size-1.5)<1e-9);
 });
+test('Pacific outward/return stroke visits all nine original frames with fifth-frame turn',()=>{
+ const m=new ForwardMotion({frameCount:9,turnFrame:5}),outward=new Set(),back=new Set();
+ settle(m,0);
+ for(let i=0;i<=100;i++)outward.add(m.update(i/100,50).frame);
+ settle(m,1);outward.add(m.frame);assert.equal(m.frame,4);
+ for(let i=100;i>=0;i--)back.add(m.update(i/100,50).frame);
+ settle(m,0);back.add(m.frame);assert.equal(m.frame,8);assert.equal(m.phase,'done');
+ assert.deepEqual([...outward],[0,1,2,3,4]);assert.deepEqual([...back],[4,5,6,7,8]);
+ const paused=m.snapshot(),after=settle(m,0,100);assert.equal(after.frame,paused.frame);assert.equal(after.position,paused.position);assert.equal(after.phase,paused.phase);
+});
+test('custom frame boundaries reject invalid ranges',()=>{
+ assert.throws(()=>new ForwardMotion({frameCount:9,turnFrame:9}),RangeError);
+ assert.throws(()=>new ForwardMotion({frameCount:9,turnFrame:1}),RangeError);
+});
