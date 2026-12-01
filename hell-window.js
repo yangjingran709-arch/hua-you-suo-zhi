@@ -1,4 +1,4 @@
-import {windowHands as hellHands} from './hell-window-core.mjs?v=hell-window-outward-20261202';
+import {windowHands as hellHands} from './hell-window-core.mjs?v=hell-window-separation-20261202';
 import {RopeMotion} from './rope-core.mjs?v=hell-window-20261202';
 const $=s=>document.querySelector(s),motion=new RopeMotion(15,8),video=$('#hellVideo');let running=false,busy=false,stream=null,detector=null,token=0,raf=0,lastVideo=-1,ready=false,modelPromise;
 function status(s){$('#hellStatus').textContent=s;}
