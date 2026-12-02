@@ -1,0 +1,18 @@
+/* PDF annotations: no general page background, text-size, or text-colour changes. */
+h1,h2,h3,.brand,.footer-brand{font-family:SiteSans,sans-serif;}
+.graphic-heading{line-height:0;max-width:100%;}
+.graphic-heading svg{display:block;height:auto;max-width:100%;}
+.film-wordmark .section-wordmark{width:clamp(220px,20vw,300px);}
+.gesture-wordmark .section-wordmark{width:clamp(270px,26vw,380px);}
+.archive-wordmark .section-wordmark{width:clamp(280px,32vw,440px);}
+.about-wordmark .about-graphic{width:clamp(280px,32vw,520px);}
+.footer-wordmark{display:block;width:160px;height:auto;max-width:100%;}
+.hand-illustration .hand-open-graphic{width:auto;max-width:100%;height:260px;overflow:hidden;}
+/* Keep these nodes for the existing theme scripts; omit only the marked introduction from the UI. */
+.experience-controls h3+p{display:none!important;}
+/* Restore the original red About area for the supplied white wordmark, as clarified by the owner. */
+.about-section{background:var(--red);color:var(--paper);}
+.about-section .eyebrow{color:#dcb7ad;}.about-copy p{color:#ead8ce;}
+.about-meta{border-color:#bd6466;}.about-meta span{color:#d6aaa0;}
+@media(max-width:720px){.hand-illustration .hand-open-graphic{height:215px;}}
+@media(max-width:420px){.hand-illustration .hand-open-graphic{height:110px;}}
