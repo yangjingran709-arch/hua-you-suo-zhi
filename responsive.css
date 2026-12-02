@@ -46,3 +46,14 @@ dialog{box-sizing:border-box;width:min(1280px,calc(100% - 24px));max-width:calc(
 @media(max-width:760px){.home-nav nav{font-size:13px;}.home-nav{--nav-space:126px;}.home-copy h2{font-size:19px;}.home-bottom{font-size:11px;}.home-english{font-size:10px;}.section-heading h2{font-size:27px;}.section-heading>p{font-size:14px;}.experience>.section-heading{flex-direction:column;}.experience>.section-heading .quiet{align-self:flex-end;}.about-title h2{font-size:32px;}.video-caption{font-size:12px;}.home-authors{flex-wrap:wrap;}.zoom-toolbar>span{display:none;}}
 @media(max-width:420px){.gesture-grid,.archive-grid{grid-template-columns:minmax(0,1fr);}.archive-image{aspect-ratio:4/3;}.hand-illustration{height:140px;}.record-info dl{grid-template-columns:74px minmax(0,1fr);}.zoom-toolbar{padding:10px;}.zoom-toolbar input{width:100px;}.home-nav nav{gap:24px;}.home-copy h2{font-size:18px;}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto;}.archive-image img,.button{transition:none;}}
+
+/* Shared warm-paper surface; original posters/canvas/video and red controls retain their colours. */
+:root{--paper:#f5ede9;}
+body,.section,.experience,.experience-controls,.about-section,footer,dialog,.record-visual,.zoom-scroll,.archive-image,.record-note{background:var(--paper);}
+.about-section{color:var(--ink);}.about-section .eyebrow,.about-meta span{color:var(--red);}.about-copy p{color:var(--ink);}.about-meta{border-color:var(--line);}
+.dialog-top,.zoom-toolbar{background:var(--paper);color:var(--red);border-bottom:1px solid var(--red);}.video-frame{background:var(--paper);}
+.gesture-card:hover,.outline:hover{background:var(--paper);}
+/* An open interaction is a separate view, never an extra section in the landing-page scroll. */
+body:not(.interaction-active) main>.experience{display:none!important;}
+.interaction-active main>:not(.interaction-current),.interaction-active>footer{display:none!important;}
+.interaction-active main>.interaction-current{display:block;min-height:calc(100svh - var(--nav-space));}
