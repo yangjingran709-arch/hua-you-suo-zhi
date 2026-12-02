@@ -1,7 +1,7 @@
 /* Shared layout layer. The home coordinate drawing remains in home.css. */
-@font-face{font-family:SiteSans;src:url('./assets/fonts/site-sans-regular.woff') format('woff');font-weight:400;font-display:swap}
-@font-face{font-family:SiteSans;src:url('./assets/fonts/site-sans-bold.woff') format('woff');font-weight:600 900;font-display:swap}
-@font-face{font-family:SiteSerif;src:url('./assets/fonts/site-serif-regular.woff') format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:SiteSans;src:url('./assets/fonts/site-sans-regular.woff2') format('woff2'),url('./assets/fonts/site-sans-regular.woff') format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:SiteSans;src:url('./assets/fonts/site-sans-bold.woff2') format('woff2'),url('./assets/fonts/site-sans-bold.woff') format('woff');font-weight:600 900;font-display:swap}
+@font-face{font-family:SiteSerif;src:url('./assets/fonts/site-serif-regular.woff2') format('woff2'),url('./assets/fonts/site-serif-regular.woff') format('woff');font-weight:400;font-display:swap}
 :root{--site-gutter:clamp(18px,4.8vw,96px);--site-max:1920px;--nav-space:110px;--stage-height:clamp(320px,68svh,820px);font-family:SiteSans,sans-serif;scroll-padding-top:var(--nav-space);}
 body{font-family:SiteSans,sans-serif;}button,input,select,textarea{font-family:inherit;}h1,h2,h3,.footer-brand{font-family:SiteSerif,serif;}
 .home-copy h2,.home-nav .brand span{font-family:SiteSans,sans-serif;}

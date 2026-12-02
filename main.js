@@ -2,7 +2,7 @@
 const groups={both:{name:'双手左右挥舞',description:'从双手的开合与摆动，发现画面中的力量。',action:'左右摆动双手，回应画面的变化。',ids:[12,13,14,15]},forward:{name:'向前挥动',description:'沿着人物的动作方向，理解前进的动势。',action:'将手向前挥动，回应画面中的前进动作。',ids:[8,10,17]},flag:{name:'单手左右挥舞',description:'追随旗帜的方向，观察图像中的号召。',action:'单手左右挥舞，呼应画报中的举旗动作。',ids:[1,16]},oath:{name:'单手张合',description:'从手掌的张合，走近画报的文字与情绪。',action:'张开与握紧单手，观察图像与文字的呼应。',ids:[5,6,7]}};
 let records=[],filter='all',query='',current=null,currentPage=0,lastFocus=null;
 const $=s=>document.querySelector(s),escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function illustration(type){if(type==='oath')return `<svg class="ppt-gesture hand-open-graphic" viewBox="182 116 137 734" width="137" height="734" role="img" aria-label="单手张合动作示意"><image href="./assets/revisions/figure-3.png" width="482" height="968"/></svg>`;return `<img class="ppt-gesture" src="./assets/gesture-${type}.svg" alt="${groups[type].name}，PPT原图动作示意">`;}
+function illustration(type){if(type==='oath')return `<svg class="ppt-gesture hand-open-graphic" viewBox="182 116 137 734" width="137" height="734" role="img" aria-label="单手张合动作示意"><image data-href="./assets/optimized/figure-3.webp" width="482" height="968"/></svg>`;return `<img class="ppt-gesture" data-lazy-src="./assets/gesture-${type}.svg" alt="${groups[type].name}，PPT原图动作示意">`;}
 $('#gestureCards').innerHTML=Object.entries(groups).map(([key,g],i)=>`<button class="gesture-card" data-group="${key}"><span class="card-top"><span>0${i+1}</span><span class="badge ${key==='both'?'live':''}">${key==='both'?'含已开放体验':'动作示意 · 交互筹备中'}</span></span><span class="hand-illustration">${illustration(key)}</span><h3>${g.name}</h3><p>${g.description}</p><span class="card-bottom"><span>${key==='both'?'进入体验与档案':'查看示意与画报'}</span><span>↗</span></span></button>`).join('');
 document.querySelectorAll('[data-group]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.group==='both'){ $('#experience').hidden=false;$('#experience').scrollIntoView({behavior:'smooth'});}else openGroup(b.dataset.group);}));
 function openGroup(key){setFilter(key);$('#archive').scrollIntoView({behavior:'smooth'});}
@@ -24,7 +24,7 @@ for(const dialog of [$('#recordDialog'),$('#zoomDialog')])dialog.addEventListene
 $('#experienceArchive').addEventListener('click',()=>openGroup('both'));
 let videoPromise=null,videoURL=null;
 async function loadVideo(){
- if(videoURL)return videoURL;const existing=$('#showcase').getAttribute('src');if(existing){videoURL=existing;return videoURL;}if(videoPromise)return videoPromise;
+ if(videoURL)return videoURL;const existing=$('#showcase').getAttribute('src')||$('#showcase').dataset.src;if(existing){videoURL=existing;return videoURL;}if(videoPromise)return videoPromise;
  const button=$('#playVideo');button.disabled=true;button.querySelector('strong').textContent='正在载入视频…';
  videoPromise=(async()=>{
   const response=await fetch('./assets/video.json?v=showcase-v2-20261202');if(!response.ok)throw new Error('无法载入视频');
@@ -48,13 +48,17 @@ $('#showcase').addEventListener('error',()=>{
 });
 $('#playVideo').addEventListener('click',()=>{
  const video=$('#showcase'),button=$('#playVideo');
- if(video.getAttribute('src')){
-  videoURL=video.getAttribute('src');if(video.error)video.load();
+ const source=video.getAttribute('src')||video.dataset.src;
+ if(source){
+  videoURL=source;if(!video.getAttribute('src'))video.src=source;if(video.error)video.load();
   // Call play directly from the user gesture, including Safari's activation policy.
   button.hidden=true;video.play().catch(()=>{button.hidden=false;button.disabled=false;});return;
  }
  loadVideo().then(()=>video.play()).catch(()=>{});
 });
+function prepareVideoSource(){const video=$('#showcase');if(!video.getAttribute('src')&&video.dataset.src)video.src=video.dataset.src;}
+$('#showcase').addEventListener('pointerdown',prepareVideoSource,{passive:true});
+$('#showcase').addEventListener('keydown',event=>{if([' ','Enter','MediaPlayPause'].includes(event.key))prepareVideoSource();});
 $('#showcase').addEventListener('play',()=>{$('#playVideo').hidden=true;});
 $('#downloadVideo').addEventListener('click',async()=>{const button=$('#downloadVideo');button.disabled=true;try{const url=await loadVideo();const a=document.createElement('a');a.href=url;a.download='画有所指-展示视频.mp4';a.click();}catch{}finally{button.disabled=false;}});
 fetch('./data.json?v=shanghai-flag-20261202').then(r=>{if(!r.ok)throw new Error('资料载入失败');return r.json();}).then(data=>{records=data;render();}).catch(()=>{$('#resultCount').textContent='画报资料暂时未能载入，请刷新页面重试。';});

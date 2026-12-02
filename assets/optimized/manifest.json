@@ -1,0 +1,59 @@
+[
+  {
+    "source": "assets/home/nav-wordmark.png",
+    "output": "assets/optimized/nav-wordmark.webp",
+    "before": 395753,
+    "after": 278976
+  },
+  {
+    "source": "assets/home/hero-wordmark.png",
+    "output": "assets/optimized/hero-wordmark.webp",
+    "before": 1268293,
+    "after": 1025376
+  },
+  {
+    "source": "assets/revisions/figure-1.png",
+    "output": "assets/optimized/figure-1.webp",
+    "before": 402251,
+    "after": 298098
+  },
+  {
+    "source": "assets/revisions/figure-2.png",
+    "output": "assets/optimized/figure-2.webp",
+    "before": 511176,
+    "after": 374348
+  },
+  {
+    "source": "assets/revisions/figure-3.png",
+    "output": "assets/optimized/figure-3.webp",
+    "before": 43607,
+    "after": 24666
+  },
+  {
+    "source": "assets/revisions/figure-4.png",
+    "output": "assets/optimized/figure-4.webp",
+    "before": 616052,
+    "after": 457618
+  },
+  {
+    "source": "assets/revisions/figure-5.png",
+    "output": "assets/optimized/figure-5.webp",
+    "before": 1039814,
+    "after": 792108
+  },
+  {
+    "source": "assets/revisions/figure-6.png",
+    "output": "assets/optimized/figure-6.webp",
+    "before": 1175339,
+    "after": 827970
+  },
+  {
+    "source": "assets/home/star.gif",
+    "output": "assets/optimized/star.webp",
+    "before": 3159753,
+    "after": 2372942,
+    "frames": 46,
+    "durationMs": 2300,
+    "lossless": true
+  }
+]
