@@ -141,7 +141,7 @@ for(const button of section.querySelectorAll('[data-oath-theme]'))button.addEven
  artwork.hidden=true;$('#oathEmpty').hidden=false;start.disabled=true;scrub.disabled=true;section.dataset.theme=theme;
  for(const saved of originalContent){const el=section.querySelector(saved.selector);if(saved.alt!==null)el.alt=saved.alt;else el.innerHTML=saved.html;}
  if(theme==='wochi'){
-  $('#oathTitle').textContent='我耻 · 文字相碰撞';artwork.alt='我耻：文字相碰撞的原始逐帧画面';
+  $('#oathTitle').textContent='我耻';artwork.alt='我耻：文字相碰撞的原始逐帧画面';
   section.querySelector('.small-label').textContent='单手张合 · 张开，再握拳，再张开';
   section.querySelector('.experience-controls h3').innerHTML='握拳相碰，<br>张手分开。';
   section.querySelector('.experience-controls h3 + p').textContent='先张开一只手，手掌正对镜头。慢慢收拢四指握拳，文字由第 1 帧来到第 6 帧；再慢慢张开手掌，从第 6 帧来到第 11 帧。左右手均可，全程使用同一只手。只有手指弯曲控制帧进度，移动手的位置或远近不会控制画面。';
@@ -149,7 +149,7 @@ for(const button of section.querySelectorAll('[data-oath-theme]'))button.addEven
   $('#oathArtworkHelp').textContent='直接切换上传的 11 张原始 PNG，保留所有文字、图案、边框与背景。不裁剪、不拉伸、不重绘、不叠加遮罩。无需摄像头时可使用逐帧滑杆。';
  }
  if(theme==='revolution'){
-  $('#oathTitle').textContent='国民革命歌 · 文字相碰撞';artwork.alt='国民革命歌：文字相碰撞的原始逐帧画面';
+  $('#oathTitle').textContent='国民革命歌';artwork.alt='国民革命歌：文字相碰撞的原始逐帧画面';
   section.querySelector('.small-label').textContent='单手张合 · 握拳，张开，再握拳';
   section.querySelector('.experience-controls h3').innerHTML='张手相碰，<br>握拳收回。';
   section.querySelector('.experience-controls h3 + p').textContent='先将一只握拳的手正对镜头，再慢慢张开四指，画面从第 1 帧推进到第 7 帧；然后慢慢收拢成拳，从第 7 帧推进到第 13 帧。左右手均可，全程使用同一只手。张开程度 0 为握拳、1 为完全张开；只有手指关节弯曲控制进度，手的位置和远近不参与映射。';

@@ -19,5 +19,5 @@ $('#youngFullscreen').addEventListener('click',async()=>{try{if(document.fullscr
 document.addEventListener('gesture-session-start',e=>{if(e.detail!=='young'&&(running||busy))stop();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&(running||busy))stop('页面已离开，摄像头已关闭。');});window.addEventListener('pagehide',()=>stop());
 for(const button of section.querySelectorAll('[data-flag-theme]'))button.addEventListener('click',()=>{
- const young=button.dataset.flagTheme==='young';if(running||busy)stop();document.dispatchEvent(new CustomEvent('gesture-session-start',{detail:young?'young':'flag'}));$('#originalFlagPanel').hidden=young;$('#youngPanel').hidden=!young;$('#flagTitle').textContent=young?'少年真理 · 旗帜飘扬':'革命画报第七十期 · 旗帜飘扬';section.querySelectorAll('[data-flag-theme]').forEach(el=>el.setAttribute('aria-pressed',el===button));if(young)loadAssets().catch(()=>{});
+ const young=button.dataset.flagTheme==='young';if(running||busy)stop();document.dispatchEvent(new CustomEvent('gesture-session-start',{detail:young?'young':'flag'}));$('#originalFlagPanel').hidden=young;$('#youngPanel').hidden=!young;$('#flagTitle').textContent=young?'少年真理':'革命画报第七十期';section.querySelectorAll('[data-flag-theme]').forEach(el=>el.setAttribute('aria-pressed',el===button));if(young)loadAssets().catch(()=>{});
 });

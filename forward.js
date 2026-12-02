@@ -4,9 +4,9 @@ const $ = s => document.querySelector(s);
 const section = $('#forwardExperience'), artwork = $('#forwardArtwork'), status = $('#forwardStatus');
 const start = $('#forwardStart'), scrub = $('#forwardScrub'), video = $('#forwardVideo');
 const themes={
-  qianjin:{title:'前进月刊 · 挥锤向前',alt:'前进月刊：骑马人物挥舞锤子的原始逐帧画面',manifest:'./assets/forward/frames.json',count:8,turn:4,red:'#7b0715',ratio:'3/4',heading:'手向前，<br>画面随之向前。'},
-  car:{title:'革命画报第七十期 · 车被砸坏',alt:'革命画报第七十期：车被砸坏、坏人飞出的原始逐帧画面',manifest:'./assets/forward/car-smash/frames.json',count:15,turn:8,red:'#9b1312',ratio:'1116/836',heading:'挥拳向前，<br>冲击画面。',mode:'car'},
-  pacific:{title:'太平洋劳动者 · 挥锤向下',alt:'太平洋劳动者：锤子向下砸去的原始逐帧画面',manifest:'./assets/forward/pacific/frames.json',count:9,turn:5,red:'#961717',ratio:'4/3',heading:'握拳向前，<br>锤子随之向下。'}
+  qianjin:{title:'前进月刊',alt:'前进月刊：骑马人物挥舞锤子的原始逐帧画面',manifest:'./assets/forward/frames.json',count:8,turn:4,red:'#7b0715',ratio:'3/4',heading:'手向前，<br>画面随之向前。'},
+  car:{title:'革命画报第七十期',alt:'革命画报第七十期：车被砸坏、坏人飞出的原始逐帧画面',manifest:'./assets/forward/car-smash/frames.json',count:15,turn:8,red:'#9b1312',ratio:'1116/836',heading:'挥拳向前，<br>冲击画面。',mode:'car'},
+  pacific:{title:'太平洋劳动者',alt:'太平洋劳动者：锤子向下砸去的原始逐帧画面',manifest:'./assets/forward/pacific/frames.json',count:9,turn:5,red:'#961717',ratio:'4/3',heading:'握拳向前，<br>锤子随之向下。'}
 };
 let theme=themes.qianjin, motion = new ForwardMotion();
 const imageCache=new Map();
