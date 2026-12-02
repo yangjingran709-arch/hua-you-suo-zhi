@@ -1,4 +1,4 @@
-import {TimedCarPunchMotion as CarPunchMotion} from './car-punch-core.mjs?v=car-timed-20261202';
+import {TimedCarPunchMotion as CarPunchMotion} from './car-punch-core.mjs?v=car-responsive-20261202';
 import {ForwardMotion, handSignal, calibrationRange, median, clamp} from './forward-core.mjs?v=pacific-20261201';
 const $ = s => document.querySelector(s);
 const section = $('#forwardExperience'), artwork = $('#forwardArtwork'), status = $('#forwardStatus');
@@ -102,7 +102,7 @@ function selectTheme(key){
   $('#forwardStrokeHelp').textContent=theme.mode==='car'?'前推只增加第 1—8 帧，轻微回摆保持。到达第 8 帧后停留约 1 秒，画面和进度条自动回到初始状态，不需要点击按钮或确认收拳。前后位置保持记录，拳头回到起始区域后即可继续下一轮。中途丢手或突变保持进度，末帧的自动复位不依赖手继续留在镜头中。':`后方向前：第 1—${theme.turn} 帧。到达前方后收回：第 ${theme.turn}—${theme.count} 帧。手停时画面停，松拳或离开镜头时保留当前帧。一轮结束后，再向前挥拳即可重复。`;
   $('#forwardImageHelp').textContent=`仅切换提供的 ${theme.count} 张原图，不重绘、裁剪、混合或修改原图。无需摄像头时，可拖动滑杆或用方向键逐帧查看。`;
   section.dataset.mode=theme.mode||'original';
-  $('#forwardInstructions').textContent=theme.mode==='car'?'保持握拳与拳头朝向，用同一只手从后方向镜头推进。第 8 帧停留约 1 秒后会自动切回首帧、进度条归零，无需手动操作。收拳回到起点即可继续下一轮，前后位置会保留。左右手任选一只，图像仅在浏览器本地处理。':'保持握拳与拳头朝向，将手从离镜头较远的位置挥向镜头，再慢慢收回。左右手任选一只，全程用同一只手。';
+  $('#forwardInstructions').textContent=theme.mode==='car'?'保持握拳与拳头朝向，用同一只手从后方向镜头推进，接近已记录的前方位置即可完成。第 8 帧停留约 1 秒后会自动切回首帧、进度条归零，无需手动操作。收拳回到起点即可继续下一轮，前后位置会保留。左右手任选一只，图像仅在浏览器本地处理。':'保持握拳与拳头朝向，将手从离镜头较远的位置挥向镜头，再慢慢收回。左右手任选一只，全程用同一只手。';
   section.style.setProperty('--forward-red',theme.red);section.style.setProperty('--forward-ratio',theme.ratio);
   document.querySelectorAll('[data-forward-theme]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.forwardTheme===key)));
   say(restored?'已记住前后两个位置，点击开始后收回起始区域即可连续挥拳。':'先记录后方与前方位置，再开始挥拳。摄像头图像仅在浏览器本地处理。');
@@ -118,8 +118,9 @@ function calibrate(kind){
 function results(result){
   if(!running)return;
   const now=performance.now(), hands=result.multiHandLandmarks||[];
-  const candidates=hands.map((lm,i)=>({signal:handSignal(lm,video.videoWidth/video.videoHeight||4/3), label:result.multiHandedness?.[i]?.label,score:result.multiHandedness?.[i]?.score||0})).filter(h=>h.signal?.fist&&h.score>=.65);
-  const hand=candidates.find(h=>!selectedHand||h.label===selectedHand);
+  const candidates=hands.map((lm,i)=>({signal:handSignal(lm,video.videoWidth/video.videoHeight||4/3), label:result.multiHandedness?.[i]?.label,score:result.multiHandedness?.[i]?.score||0})).filter(h=>h.signal?.fist&&h.score>=(theme.mode==='car'?.55:.65));
+  let hand=candidates.find(h=>!selectedHand||h.label===selectedHand);
+  if(!hand&&theme.mode==='car'&&candidates.length===1&&lastPosition&&now-lastSignal<300&&Math.hypot(candidates[0].signal.x-lastPosition.x,candidates[0].signal.y-lastPosition.y)<.15){hand=candidates[0];selectedHand=hand.label;if(carCalibration)carCalibration.hand=hand.label;}
   if(!hand){
     if(theme.mode==='car')motion.invalidate();
     if(collecting){collecting.samples=[];collecting.since=now;}
@@ -127,7 +128,7 @@ function results(result){
     return;
   }
   if(!selectedHand)selectedHand=hand.label;
-  const signal=hand.signal;
+  const signal=hand.signal;if(theme.mode==='car')lastPosition={x:signal.x,y:signal.y};
   const lost=now-lastSignal>450;lastSignal=now;
   if(collecting){
     collecting.samples.push(signal.size);
@@ -184,8 +185,9 @@ start.addEventListener('click',async()=>{
     await loadAssets();await loadModel();if(token!==generation)return;
     if(!detector){
       detector=new window.Hands({locateFile:file=>'./assets/vendor/mediapipe-hands/'+file});
-      detector.setOptions({maxNumHands:1,modelComplexity:0,minDetectionConfidence:.65,minTrackingConfidence:.65});detector.onResults(results);
+      detector.onResults(results);
     }
+    detector.setOptions({maxNumHands:1,modelComplexity:0,minDetectionConfidence:theme.mode==='car'?.55:.65,minTrackingConfidence:theme.mode==='car'?.55:.65});
     const requested=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'user',width:{ideal:640},height:{ideal:480},frameRate:{ideal:24,max:30}}});
     if(token!==generation||section.hidden||document.hidden){requested.getTracks().forEach(t=>t.stop());return;}
     stream=requested;video.srcObject=stream;await video.play();
