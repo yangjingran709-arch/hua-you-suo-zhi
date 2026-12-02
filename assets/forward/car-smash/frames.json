@@ -7,7 +7,14 @@
     "./assets/forward/car-smash/5.png",
     "./assets/forward/car-smash/6.png",
     "./assets/forward/car-smash/7.png",
-    "./assets/forward/car-smash/8.png"
+    "./assets/forward/car-smash/8.png",
+    "./assets/forward/car-smash/9.png",
+    "./assets/forward/car-smash/10.png",
+    "./assets/forward/car-smash/11.png",
+    "./assets/forward/car-smash/12.png",
+    "./assets/forward/car-smash/13.png",
+    "./assets/forward/car-smash/14.png",
+    "./assets/forward/car-smash/15.png"
   ],
   "sources": [
     {
@@ -86,15 +93,7 @@
       "sha256": "1483f1cc8b62587de48c43d70c66fd307eec23cbbe4ce883ecbe4a92c5d894de"
     }
   ],
-  "unusedFrames": [
-    "./assets/forward/car-smash/9.png",
-    "./assets/forward/car-smash/10.png",
-    "./assets/forward/car-smash/11.png",
-    "./assets/forward/car-smash/12.png",
-    "./assets/forward/car-smash/13.png",
-    "./assets/forward/car-smash/14.png",
-    "./assets/forward/car-smash/15.png"
-  ],
-  "reset": "one-second-after-completion",
-  "resetDelayMs": 1000
+  "reset": "one-second-after-return",
+  "resetDelayMs": 1000,
+  "turnFrame": 8
 }
