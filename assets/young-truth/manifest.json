@@ -1,0 +1,116 @@
+{
+  "turnFrames": [
+    6,
+    14
+  ],
+  "frames": [
+    {
+      "path": "./assets/young-truth/1.png",
+      "source": "1.png",
+      "sha256": "ef7b578a2b4cbc587a7b3cf6c9b976f99d62cc6e23fdea543aafbc85e226e0f3",
+      "background": "#9d231b"
+    },
+    {
+      "path": "./assets/young-truth/2.png",
+      "source": "2.png",
+      "sha256": "d7754126d7315da764e1f45d8288f74ce064ebe72c97be7d57daff2db193515b",
+      "background": "#9f2018"
+    },
+    {
+      "path": "./assets/young-truth/3.png",
+      "source": "3.png",
+      "sha256": "cce52cf456553af38776f2fd9b039554e7aba8a6060f0f10f2e10f12e7714e9f",
+      "background": "#9f2014"
+    },
+    {
+      "path": "./assets/young-truth/4.png",
+      "source": "4.png",
+      "sha256": "777487f30cd3d28746e878ab857e6d2cac73bb1893818510f5e50487631218b6",
+      "background": "#9f2014"
+    },
+    {
+      "path": "./assets/young-truth/5.png",
+      "source": "5.png",
+      "sha256": "c70eb6b839ac8d2a54aa3ae9be97a1c478ca1f2d6c1ee6ad256f7410d0b07941",
+      "background": "#9f2014"
+    },
+    {
+      "path": "./assets/young-truth/6.png",
+      "source": "6.png",
+      "sha256": "4c379a4f9f889817da9d9edd9a67d7eaff5b9c376f02d1ab428ba354ae548494",
+      "background": "#9f2014"
+    },
+    {
+      "path": "./assets/young-truth/7.png",
+      "source": "7.png",
+      "sha256": "894fca7724c9f43bed47771099f48862c8f9b2d30a95aca2d7d31573e8adf423",
+      "background": "#9f2014"
+    },
+    {
+      "path": "./assets/young-truth/8.png",
+      "source": "8.png",
+      "sha256": "f69c69ae538d6564f8bf1cd63b582a3d2d699587ff2043e1b29488df2155fae0",
+      "background": "#9f2014"
+    },
+    {
+      "path": "./assets/young-truth/9.png",
+      "source": "9.png",
+      "sha256": "3514cd2ee9e373e20b5a74220ecb413b42fb7875664488ea21530a15c433c0a9",
+      "background": "#9f2014"
+    },
+    {
+      "path": "./assets/young-truth/10.png",
+      "source": "10.png",
+      "sha256": "ed6bcf564b68a035750f6972f217a5d06916e330b6458936551c9bc08a6e01e1",
+      "background": "#9f2012"
+    },
+    {
+      "path": "./assets/young-truth/11.png",
+      "source": "11.png",
+      "sha256": "ed6bcf564b68a035750f6972f217a5d06916e330b6458936551c9bc08a6e01e1",
+      "background": "#9f2012"
+    },
+    {
+      "path": "./assets/young-truth/12.png",
+      "source": "12.png",
+      "sha256": "ed6bcf564b68a035750f6972f217a5d06916e330b6458936551c9bc08a6e01e1",
+      "background": "#9f2012"
+    },
+    {
+      "path": "./assets/young-truth/13.png",
+      "source": "13.png",
+      "sha256": "d33d3e1bf457b1c9e36afcd504066421d083010d471034645d9a2a567e607c48",
+      "background": "#9f2012"
+    },
+    {
+      "path": "./assets/young-truth/14.png",
+      "source": "14.png",
+      "sha256": "9508bb6f191e01c0f797593ad192b70b4075efb62e2231dcf31019421631cc71",
+      "background": "#9f2012"
+    },
+    {
+      "path": "./assets/young-truth/15.png",
+      "source": "15.png",
+      "sha256": "2b5230f918048bbdb8b9b878e7c51155c717c8db65a584095b5048fd154c14c0",
+      "background": "#9f2012"
+    },
+    {
+      "path": "./assets/young-truth/16.png",
+      "source": "16.png",
+      "sha256": "0f1e305d2b500cf9b81a169ca1935970868d0a47b76ff5014a137ec54cdfcb79",
+      "background": "#9f2014"
+    },
+    {
+      "path": "./assets/young-truth/17.png",
+      "source": "17.png",
+      "sha256": "835bbe15781eb954596acc5b8e855db654103fbb24895fba1d73fd6ba97c0cb7",
+      "background": "#9f2014"
+    },
+    {
+      "path": "./assets/young-truth/18.png",
+      "source": "18.png",
+      "sha256": "0462da4af28f56dea49e020b2fd25d3fb3289a87e911bd5a9d5c36d566fb791a",
+      "background": "#9f2014"
+    }
+  ]
+}
