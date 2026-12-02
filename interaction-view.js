@@ -13,6 +13,10 @@ function leave({focus=false}={}){
 }
 function enter(key,card){
  leave();stopCameras();active=key;opener=card;
+ for(const entry of document.querySelectorAll('#gestureCards [data-group]')){
+  entry.classList.toggle('is-selected',entry===card);
+  entry.setAttribute('aria-pressed',String(entry===card));
+ }
  for(const [name,panel]of Object.entries(sections)){panel.hidden=name!==key;panel.classList.toggle('interaction-current',name===key);}
  document.body.classList.add('interaction-active');
  history.pushState({huayouInteraction:key},'',location.href);

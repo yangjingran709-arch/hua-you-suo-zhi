@@ -1,0 +1,9 @@
+/* Transform-only emphasis avoids moving adjacent navigation items or card content. */
+.home-nav nav a{display:inline-block;transform-origin:center;transition:transform 220ms cubic-bezier(.2,.7,.3,1);}
+.home-nav nav a:is(:hover,:focus-visible){transform:scale(1.06);}
+.home-nav nav a:active{transform:scale(1.035);}
+.gesture-card{transition:background-color 240ms ease;}
+.gesture-card:is(:hover,:focus-visible,:active,.is-selected){background:#ebe3de;background:color-mix(in srgb,var(--paper) 95%,var(--ink) 5%);}
+.hand-illustration .ppt-gesture{transform-origin:center;transition:transform 300ms cubic-bezier(.2,.7,.3,1);}
+.gesture-card:is(:hover,:focus-visible,:active,.is-selected) .ppt-gesture{transform:scale(1.035);}
+@media(prefers-reduced-motion:reduce){.home-nav nav a,.gesture-card,.hand-illustration .ppt-gesture{transition:none;}.home-nav nav a:is(:hover,:focus-visible,:active),.gesture-card:is(:hover,:focus-visible,:active,.is-selected) .ppt-gesture{transform:none;}}
