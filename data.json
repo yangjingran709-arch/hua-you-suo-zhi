@@ -214,7 +214,7 @@
   {
     "id": 16,
     "title": "上海报",
-    "group": "both",
+    "group": "flag",
     "fields": {
       "时间": "1930年",
       "发行单位": "上海报编辑部",
@@ -230,7 +230,7 @@
       "./assets/archive-additions/shanghai-paper.png"
     ],
     "note": "",
-    "gestureAnnotation": "双手左右挥舞"
+    "gestureAnnotation": "单手左右挥舞"
   },
   {
     "id": 17,
