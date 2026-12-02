@@ -1,5 +1,5 @@
 .nojekyll | 0 | e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-README-部署说明.md | 48310 | 7401e525993b41ad102ac80302d9da7c567ab461f81076bfd3c93a61fc08f373
+README-部署说明.md | 49560 | 7c624af0ac0c946dcd90a5607cd20cf5fb57857b92bb65e112782f6383f6afd5
 assets/archive-additions/revolution-70-forward.png | 418223 | 65e2536ea2c2b22d7c2064bf14f2a52fff7e414626a7893ff253af0292bba82c
 assets/archive-additions/shanghai-paper.png | 1396032 | c97bcde5acfe4e29202c7852159a5ff891669d750c510b29262e3732fc8dd381
 assets/cloud-window/1.png | 663527 | b1c8e5be401e357479dfb320789408685221458661ebb515f34d6abccca63fc2
@@ -227,6 +227,8 @@ assets/showcase-part-04.bin | 4194304 | a7dcd66d1f3f166a3407aa50ec5f48f4619984c4
 assets/showcase-part-05.bin | 4194304 | 2a5d89251da4937e3bde2385b5fe531afb4087f18c271f156ff3872835577cca
 assets/showcase-part-06.bin | 4194304 | d4eb25751bceb9f30c67831ffdb82da40dc4cd31231748f20eb7403aa61f4cc7
 assets/showcase-part-07.bin | 1296888 | d7ada5a88b3bf3485fb35e4a7b77a3c168353ee5347fc7759e895fc3d265ba55
+assets/showcase-v2-poster.jpg | 26989 | eaa180d035c7b4b1b911d903e5e09af72cb68ca53d0f4ac88390216dfa582a13
+assets/showcase-v2.mp4 | 20160624 | 55831c388ec3f277d867263e05e2b0c5e026b8c5999c37601cd98dc2bd0e7c91
 assets/sickle.png | 218596 | 2c6da8c68e61a24c093a0f1aaf8d3351fa8864a2a0be1eaf7ddbdd8fbb8ffe7b
 assets/star.png | 383202 | 63bb712c814cdade40b9fac218b9a7916af2f3954ee479eb0b8bca448e60bcca
 assets/vendor/mediapipe-hands/README.md | 379 | 9dad28188ae54ea420e3d29c23360b040a0dfb88954b99a3e456b8a8c93cf2a1
@@ -259,7 +261,7 @@ assets/vendor/mediapipe-pose/pose_solution_wasm_bin.js | 276473 | 3fcfd9574a04fc
 assets/vendor/mediapipe-pose/pose_solution_wasm_bin.wasm | 5994571 | a5589369289e1f1e007c106e8ffb26e85a5be762c6db9551ed36213f8f58378d
 assets/vendor/mediapipe-pose/pose_web.binarypb | 1007 | dc8efd1c2d62007b34278467407fda5f70847f41310e0e39f0f59fc17b1d01f7
 assets/video-poster.jpg | 88062 | 5c17e911849a1ee1302c304be49a832091ce2a8b9f7a7771369fd3706aca3ad5
-assets/video.json | 284 | 79ce232ba5577535cb63ce447cd4a3763f3e07704a89b9eea70edab202916838
+assets/video.json | 256 | a69350051be15908be7df388133490f6320ddecb11252fae4389fb1bd0a8b641
 assets/wochi/1.png | 664616 | 0d18c07972a12bb54b87e0ab4793ab2e4b5e07e6669536366e7b64327fdaddeb
 assets/wochi/10.png | 672586 | fa2dfba0f104c2033d0d9b95b78202f798e8d733ef986e93d893923973c31aeb
 assets/wochi/11.png | 664616 | 0d18c07972a12bb54b87e0ab4793ab2e4b5e07e6669536366e7b64327fdaddeb
@@ -310,9 +312,9 @@ hell-window.css | 607 | c99e8196aa4ee7a94498ad8d486952cd09d12b441d5a53fe8ba63855
 hell-window.js | 7095 | 956531f6523250eff12449a561a2bea14f3c84c30fe3d0ff98ea91a6fcd53fb0
 home.css | 4705 | 8e448743593551672eb173e32449e6c09ec2c6fff72741afdfad8897cb1a1c94
 hover.css | 982 | bde50190cdd92952327588f4f7fcd266eea3a47bf2e5b5af2b544554b01dc382
-index.html | 27356 | dd5f9a040f87f72b7334c173de9892fc7ef5dfab14778321a4475643782dcc22
+index.html | 27391 | f88f83dfb18be96d89460451216160ebe7a67979c1b56133a1f0abf23f0c1836
 interaction-view.js | 2314 | c3fa48d937bb2c817ecb027a72804bae605aa99700e811957de8b91fb02c864d
-main.js | 9224 | 46e15025497be2aee816cd2d56ab719fcdaf03b95d4467e3f67fc3079f89ebd8
+main.js | 10270 | 4bde85eb62c225ee9ea7964eb8cb428ce8aa0ef84cdd3523dd9a920f493cb318
 oath-core.mjs | 3364 | e35c2ede5c5a8737c5a2112bee2b84f4fc7f005a8b6e8c7bf8c0bc2a9f4933bd
 oath.css | 2381 | df6a622dc49cd0625f915ec55e4e3cc46bee366e6455741041ea027e254784ef
 oath.js | 17153 | af90dc99c5932543107637c8fc4035e9e139f35bf1d5d143ecc2af0cdda8869b
@@ -333,7 +335,8 @@ tests/browser/interaction-view.cjs | 3720 | 8ea7a219862fe7ee65dfcd4b4d49cd96005f
 tests/browser/original-gesture.cjs | 1948 | 4d9c1f0a8524fae00522aa7ec56f46d0d8cef44a1f699e24f9eacd1d0a1dab9b
 tests/browser/pdf-revisions.cjs | 3957 | 8b0e8300659a3e5b28592984335086c36a389755867ed02868931ed3a551b9af
 tests/browser/responsive.cjs | 4689 | f8cb61ff1d7d0721a28e85bdec719f0ce98829dfff8e5afae36d175f3c50594c
-tests/browser/route.cjs | 994 | 1ae9a47ab6d61c0e7608a7b49fbeaf04878063f54f4774b3839b6503a8fe0b10
+tests/browser/route.cjs | 1424 | d4ce733ac00170f415a3c06466814fc05290188c9686a2a54d6dac3d9b79a86c
+tests/browser/video-v2.cjs | 3732 | af3ce89cc515ad1f1b48efd1bdbbfb1b87482734b70484373b93002ac39cf47c
 tests/car-forward-return.test.mjs | 1230 | 364979a5373ad0fff740a894f62c8ebc09b330c1605693a3e7b25ad02a7ddd61
 tests/car-punch-timed.test.mjs | 1618 | cd6c2f015bf07a1d1612f7b3837d8fc04dfc408f20aef66bdd9ce0e1d3f6befe
 tests/car-punch.test.mjs | 2435 | 92707d009779704c7f103f47ccab20f00fc7726fe1f787ff5fe8863f21eb329d
@@ -354,5 +357,5 @@ wochi-core.mjs | 1050 | aa2d8e00d3d7dc9a785661b4e377e5fcfc6b354c7179f90588db81c6
 young-flag-core.mjs | 3401 | b8efde995c3c33bdccbb187c16e2efcac9c3f87bc9e19fdbb09da3b0d71c4387
 young-flag.css | 1996 | c33551857cca99beb2e1233e0202ab3327e3e4c9559f3ac7ec6a74ecfb2d1ef6
 young-flag.js | 8371 | 464a5e01988a99e1ca8ffccaf0f1fc4fd0690e9ed1a214eb105dc7b023477766
-响应式验收.md | 6809 | ecaf772248a90bc4580adb39ffebf889f123e95183404a34f767f398265525ae
+响应式验收.md | 7640 | 26cdfedb16f8b3742e4cd0c148adbeb68f65af74f436a9d4ee80639891d278af
 FILES.txt | 本文件（不列自身哈希）

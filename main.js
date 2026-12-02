@@ -23,7 +23,38 @@ $('#zoomRange').addEventListener('input',e=>{$('#zoomImage').style.width=e.targe
 for(const dialog of [$('#recordDialog'),$('#zoomDialog')])dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
 $('#experienceArchive').addEventListener('click',()=>openGroup('both'));
 let videoPromise=null,videoURL=null;
-async function loadVideo(){if(videoURL)return videoURL;if(videoPromise)return videoPromise;const button=$('#playVideo');button.disabled=true;button.querySelector('strong').textContent='正在载入视频…';videoPromise=(async()=>{const response=await fetch('./assets/video.json');if(!response.ok)throw new Error('无法载入视频');const manifest=await response.json();let completed=0;const parts=await Promise.all(manifest.parts.map(async p=>{const r=await fetch(p);if(!r.ok)throw new Error('视频载入失败');const bytes=await r.arrayBuffer();completed++;button.querySelector('small').textContent='已载入 '+Math.round(completed/manifest.parts.length*100)+'%';return bytes;}));videoURL=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));$('#showcase').src=videoURL;button.hidden=true;return videoURL;})().catch(error=>{videoPromise=null;button.disabled=false;button.querySelector('strong').textContent='载入失败，点击重试';button.querySelector('small').textContent='请检查网络连接';throw error;});return videoPromise;}
-$('#playVideo').addEventListener('click',async()=>{try{await loadVideo();await $('#showcase').play();}catch{}});
+async function loadVideo(){
+ if(videoURL)return videoURL;const existing=$('#showcase').getAttribute('src');if(existing){videoURL=existing;return videoURL;}if(videoPromise)return videoPromise;
+ const button=$('#playVideo');button.disabled=true;button.querySelector('strong').textContent='正在载入视频…';
+ videoPromise=(async()=>{
+  const response=await fetch('./assets/video.json?v=showcase-v2-20261202');if(!response.ok)throw new Error('无法载入视频');
+  const manifest=await response.json();
+  if(manifest.src){
+   // A local fast-start MP4 lets the browser buffer progressively and seek using HTTP ranges.
+   videoURL=manifest.src;
+  }else{
+   let completed=0;const parts=await Promise.all(manifest.parts.map(async p=>{
+    const r=await fetch(p);if(!r.ok)throw new Error('视频载入失败');const bytes=await r.arrayBuffer();completed++;
+    button.querySelector('small').textContent='已载入 '+Math.round(completed/manifest.parts.length*100)+'%';return bytes;
+   }));videoURL=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));
+  }
+  $('#showcase').src=videoURL;button.hidden=true;button.disabled=false;return videoURL;
+ })().catch(error=>{videoURL=null;videoPromise=null;button.disabled=false;button.querySelector('strong').textContent='载入失败，点击重试';button.querySelector('small').textContent='请检查网络连接';throw error;});
+ return videoPromise;
+}
+$('#showcase').addEventListener('error',()=>{
+ videoURL=null;videoPromise=null;const button=$('#playVideo');button.hidden=false;button.disabled=false;
+ button.querySelector('strong').textContent='载入失败，点击重试';button.querySelector('small').textContent='请检查网络连接';
+});
+$('#playVideo').addEventListener('click',()=>{
+ const video=$('#showcase'),button=$('#playVideo');
+ if(video.getAttribute('src')){
+  videoURL=video.getAttribute('src');if(video.error)video.load();
+  // Call play directly from the user gesture, including Safari's activation policy.
+  button.hidden=true;video.play().catch(()=>{button.hidden=false;button.disabled=false;});return;
+ }
+ loadVideo().then(()=>video.play()).catch(()=>{});
+});
+$('#showcase').addEventListener('play',()=>{$('#playVideo').hidden=true;});
 $('#downloadVideo').addEventListener('click',async()=>{const button=$('#downloadVideo');button.disabled=true;try{const url=await loadVideo();const a=document.createElement('a');a.href=url;a.download='画有所指-展示视频.mp4';a.click();}catch{}finally{button.disabled=false;}});
 fetch('./data.json?v=shanghai-flag-20261202').then(r=>{if(!r.ok)throw new Error('资料载入失败');return r.json();}).then(data=>{records=data;render();}).catch(()=>{$('#resultCount').textContent='画报资料暂时未能载入，请刷新页面重试。';});

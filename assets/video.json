@@ -1,1 +1,11 @@
-{"parts":["./assets/showcase-part-00.bin","./assets/showcase-part-01.bin","./assets/showcase-part-02.bin","./assets/showcase-part-03.bin","./assets/showcase-part-04.bin","./assets/showcase-part-05.bin","./assets/showcase-part-06.bin","./assets/showcase-part-07.bin"],"bytes":30657016}
+{
+  "src": "./assets/showcase-v2.mp4",
+  "bytes": 20160624,
+  "width": 960,
+  "height": 720,
+  "fps": 30,
+  "duration": 74.35,
+  "sha256": "55831c388ec3f277d867263e05e2b0c5e026b8c5999c37601cd98dc2bd0e7c91",
+  "codecs": "H.264 / AAC",
+  "fastStart": true
+}
