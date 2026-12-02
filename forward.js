@@ -206,7 +206,7 @@ scrub.addEventListener('input',()=>{
   const value=Number(scrub.value);motion.position=value;motion.frame=Math.round(value);motion.depth=null;motion.phase=value<=motion.turn?'forward':'return';render(motion.frame,value);
 });
 $('#forwardClose').addEventListener('click',()=>{stop();section.hidden=true;document.querySelector('[data-group="forward"]').focus();});
-$('#forwardArchive').addEventListener('click',()=>{if(theme.mode==='car'){$('[data-filter="flag"]').click();$('#archive').scrollIntoView({behavior:'smooth'});document.querySelector('[data-record="2"]')?.click();return;}$('[data-filter="forward"]').click();$('#archive').scrollIntoView({behavior:'smooth'});});
+$('#forwardArchive').addEventListener('click',()=>{if(theme.mode==='car'){$('[data-filter="forward"]').click();$('#archive').scrollIntoView({behavior:'smooth'});document.querySelector('[data-record="17"]')?.click();return;}$('[data-filter="forward"]').click();$('#archive').scrollIntoView({behavior:'smooth'});});
 $('#forwardFullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await section.requestFullscreen();}catch{say('浏览器暂不支持全屏，可使用浏览器自带全屏。');}});
 // Capture before the existing card listener; the original archive filter remains accessible below.
 $('#gestureCards').addEventListener('click',event=>{
