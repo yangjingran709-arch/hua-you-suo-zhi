@@ -1,0 +1,16 @@
+PASS homepage independent wordmarks, fonts and looping animation, 12 archives, no initial interaction panel
+PASS three navigation links, 12 original archive images, details and zoom dialogs
+PASS local H264/AAC MP4 play/pause/seek/fullscreen 960x720 4:3
+PASS theme both original : assets, slider endpoints, actual Hands inference, fake camera, navigation camera release
+PASS theme both rope : assets, slider endpoints, actual Hands inference, fake camera, navigation camera release
+PASS theme both hell : assets, slider endpoints, actual Hands inference, fake camera, navigation camera release
+PASS theme both cloud : assets, slider endpoints, actual Hands inference, fake camera, navigation camera release
+PASS theme forward qianjin : assets, slider endpoints, actual Hands inference, fake camera, navigation camera release
+PASS theme forward pacific : assets, slider endpoints, actual Hands inference, fake camera, navigation camera release
+PASS theme forward car : assets, slider endpoints, actual Hands inference, fake camera, navigation camera release
+PASS theme flag original : assets, slider endpoints, actual Hands inference, fake camera, navigation camera release
+PASS theme flag young : assets, slider endpoints, actual Hands inference, fake camera, navigation camera release
+PASS theme oath reveal : assets, slider endpoints, actual Hands inference, fake camera, navigation camera release
+PASS theme oath wochi : assets, slider endpoints, actual Hands inference, fake camera, navigation camera release
+PASS theme oath revolution : assets, slider endpoints, actual Hands inference, fake camera, navigation camera release
+PASS external requests=0, HTTP failures=0, page errors=0, localhost secure context and camera API available

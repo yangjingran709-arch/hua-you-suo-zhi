@@ -1,0 +1,6 @@
+MediaPipe Hands @mediapipe/hands 0.4.1675469240 (Google), Apache License 2.0.
+MediaPipe Pose @mediapipe/pose 0.5.1675469404 (Google), Apache License 2.0.
+发布文件原样保存在 assets/vendor/，包含原始 package.json 与 README.md。
+字体授权见 assets/fonts/ 中的许可证。
+离线服务器使用 Go 1.24.10 标准库构建，BSD 许可证与 PATENTS 随附。
+无 npm/pip 运行时依赖，不需要安装 Go。

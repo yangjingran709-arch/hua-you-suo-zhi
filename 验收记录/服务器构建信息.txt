@@ -1,0 +1,9 @@
+/workspace/delivery/huayou-offline/runtime/windows-amd64/huayou-server.exe: go1.24.10
+	path	command-line-arguments
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=windows
+	build	GOAMD64=v1

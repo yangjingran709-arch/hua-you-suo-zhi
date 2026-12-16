@@ -1,0 +1,21 @@
+{
+  "secure": {
+    "secure": true,
+    "camera": true
+  },
+  "external": [],
+  "bad": [],
+  "errors": [],
+  "requests": 297,
+  "wasm": [
+    "http://127.0.0.1:18743/assets/vendor/mediapipe-hands/hands_solution_simd_wasm_bin.wasm",
+    "http://127.0.0.1:18743/assets/vendor/mediapipe-hands/hands_solution_simd_wasm_bin.wasm",
+    "http://127.0.0.1:18743/assets/vendor/mediapipe-hands/hands_solution_simd_wasm_bin.wasm",
+    "http://127.0.0.1:18743/assets/vendor/mediapipe-hands/hands_solution_simd_wasm_bin.wasm",
+    "http://127.0.0.1:18743/assets/vendor/mediapipe-hands/hands_solution_simd_wasm_bin.wasm",
+    "http://127.0.0.1:18743/assets/vendor/mediapipe-hands/hands_solution_simd_wasm_bin.wasm",
+    "http://127.0.0.1:18743/assets/vendor/mediapipe-hands/hands_solution_simd_wasm_bin.wasm",
+    "http://127.0.0.1:18743/assets/vendor/mediapipe-hands/hands_solution_simd_wasm_bin.wasm"
+  ],
+  "themes": 12
+}
